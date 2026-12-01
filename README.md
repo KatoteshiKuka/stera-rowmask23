@@ -9,6 +9,27 @@ Andrea Nardoni — advisor Prof. Fabio Gasparetti
 The thesis (in Italian) is in [`thesis/thesis_STERA_Nardoni.pdf`](thesis/thesis_STERA_Nardoni.pdf).
 Code, folders and documentation are in English.
 
+![A RowMask23 block and the weight size of STERA 30M](docs/assets/overview.png)
+
+## Try it
+
+Write a story with STERA 30M (30.3M stored parameters, trained from scratch on structured weights):
+
+```bash
+git clone https://github.com/KatoteshiKuka/stera-rowmask23 && cd stera-rowmask23
+pip install torch numpy tokenizers
+curl -L -o weights/stera30m_step122000.ckpt.gz \
+  https://github.com/KatoteshiKuka/stera-rowmask23/releases/download/v1.0/stera30m_step122000.ckpt.gz   # 329 MB
+python generate.py "Once upon a time, there was a little fox who"
+```
+
+> Once upon a time, there was a little fox who was very hungry. He wanted to find something to eat, but he couldn't
+> find anything. He started to feel a bit lonely. He looked around and saw a little bird in a tree. He asked the bird
+> for help, and the bird replied, "I can help you find something to eat! Follow me!" […]
+
+`generate.py` is a simple PyTorch script (CPU, CUDA or MPS) that expands the weights; the engines that run directly on
+the coordinates are in `systems/engines/` (MLX/Metal, Apple Silicon).
+
 ---
 
 ## In short
@@ -65,6 +86,7 @@ Full details and all numbers: [`docs/RESULTS.md`](docs/RESULTS.md).
 ```
 STERA-RowMask23/
 ├── README.md                         this page
+├── generate.py                       write a story with STERA 30M
 ├── docs/
 │   ├── REPRODUCTION.md               full step-by-step procedure
 │   ├── RESULTS.md                    every number of the thesis and where it comes from
