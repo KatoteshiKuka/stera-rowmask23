@@ -74,6 +74,26 @@ NLL on the 300 TEST stories of the final model with one component changed after 
 Relative error of the dense-equivalent matrix with U, V at 8 bits: 0.61% (one scale per column). Judgments of the
 variants: separate sessions, same judge and same rubric.
 
+### RowMask23 blocks (Section 7.5.1, Table 9.4)
+
+NLL on the 300 TEST stories after changing the trained blocks, without retraining. Source and script:
+`evaluation/variants/rowmask/results.json`, `study.py` (unmodified model: 1.1740).
+
+| Test | NLL |
+|---|---:|
+| Without RowMask23 blocks / without low-rank term | 20.137 / 5.813 |
+| Blocks replaced by their best low-rank approximation (15,667,968 values against 15,721,200) | 7.522 |
+| Without diagonal / XOR base / corrections | 1.302 / 11.133 / 11.348 |
+| Without the smallest 10% / 25% of the corrections | 1.183 / 1.297 |
+| Without a random 10% / 25% of the corrections (three seeds) | 1.844–1.941 / 3.570–3.719 |
+
+With the same number of coordinates set to zero in every block (`same_count.py`, `same_count.json`): the 127 XOR-base
+values 11.133, 128 diagonal values 1.302, 127 random corrections 1.430–1.587 (three seeds), the 127 largest corrections 4.558.
+
+Coordinates put back to their initial values (regenerated from the training seed; `initial_values.py`,
+`initial_values.json`): XOR base 10.917, corrections 10.757, diagonal 1.308. Figure 7.3 is drawn by
+`thesis/figure_scripts/fig_rowmask.py`.
+
 ## Execution times (Chapter 10)
 
 Mac with Apple M1, 16 GB, MLX/Metal, FP32, 256 input tokens, 100 decode steps, weights of the final checkpoint.

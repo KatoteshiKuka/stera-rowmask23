@@ -113,8 +113,9 @@ Le misure distinguono il payload dei parametri, la memoria fisica occupata dal p
 \section{Analisi delle componenti delle proiezioni}
 \label{sec:metodo-componenti}
 
-Per misurare quanto il modello addestrato dipenda da scale, guadagni e termine low-rank, e se queste componenti si possano rappresentare con meno bit, si applicano a posteriori, sul checkpoint finale, le seguenti modifiche:
+Per misurare quanto il modello addestrato dipenda da blocchi RowMask23, scale, guadagni e termine low-rank, e se queste componenti si possano rappresentare con meno bit, si applicano a posteriori, sul checkpoint finale, le seguenti modifiche:
 \begin{itemize}
+\item \textbf{rimozione} dei blocchi RowMask23, interi o limitati a una famiglia di coordinate (diagonale, base XOR, correzioni) o a un gruppo di proiezioni, riduzione del numero di correzioni e sostituzione dei blocchi con la loro migliore approssimazione low-rank con non più valori; le prove con scelta casuale sono ripetute con tre semi;
 \item \textbf{eliminazione} di scale o guadagni, riportati a 1;
 \item \textbf{riduzione del rango} del termine $UV^\top$ alla migliore approssimazione di rango $k\in\{64,48,32,16,8,0\}$, ottenuta con la decomposizione ai valori singolari;
 \item \textbf{quantizzazione a 8 bit} di scale, guadagni o fattori $U$ e $V$, simmetrica con una scala per matrice per scale e guadagni e per gruppi di valori per $U$ e $V$; per i fattori si misura anche l'errore relativo della matrice densa equivalente.

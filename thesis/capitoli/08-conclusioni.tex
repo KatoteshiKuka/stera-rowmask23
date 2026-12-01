@@ -30,6 +30,8 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 
 \paragraph{Un costo minore in memoria, con un bilancio esplicito.} Il risparmio di byte segue da un conteggio esatto: i blocchi RowMask23 garantiscono l'$80{,}61\%$ sulla parte strutturata, e il risparmio di un modello STERA si scrive in forma chiusa in funzione del rango del termine aggiuntivo. Con il rango proporzionale alla dimensione il risparmio per layer è costante, $80{,}61\%-1{,}5\,\kappa$; con il rango fisso cresce con il modello verso l'$80{,}6\%$. Per STERA 30M vale il $63{,}3\%$, verificato sui pesi salvati.
 
+\paragraph{I blocchi RowMask23 sono essenziali.} Togliendo i blocchi dal modello addestrato la NLL passa da $1{,}174$ a $20{,}14$, e la loro migliore approssimazione low-rank, a parità di valori, non li sostituisce. La base XOR, pur con il $2{,}1\%$ dei valori del modello, è indispensabile come le correzioni.
+
 \paragraph{Componenti piccole ma indispensabili.} Scale e guadagni valgono meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Il termine low-rank è usato per intero: ridurne il rango a posteriori fa crollare la qualità già a rango 64.
 
 \paragraph{Struttura e quantizzazione si sommano.} Quantizzare a 8 bit il termine low-rank cambia la NLL dello $0{,}007\%$ senza ridurre in modo significativo la quota di racconti corretti, porta i pesi a 86,1~MB ($-74\%$ rispetto alla forma densa) e rende il decode più rapido del $17{,}8\%$. Scale, guadagni e low-rank insieme a 8 bit cambiano la NLL dello $0{,}2\%$.
@@ -48,7 +50,7 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 
 \paragraph{Misure di sistema.} Le misure di esecuzione sono state effettuate su un solo dispositivo, un Mac con chip M1 e 16~GiB di memoria unificata, con contesti fino a 484 posizioni per STERA 30M, entro le 512 usate in training. Le misure a contesto lungo riguardano solo il modello fittizio F10, che non è addestrato, con la KV cache riempita direttamente: descrivono memoria e tempo per token, non la qualità né il TTFT a contesto lungo.
 
-\paragraph{Studi a posteriori delle componenti.} L'importanza di scale, guadagni e termine low-rank e la loro quantizzazione sono state misurate sul modello già addestrato. Queste prove misurano quanto il modello addestrato dipende da ciascuna componente. Il giudizio delle varianti è stato svolto in sessioni separate da quella dei tre modelli, con lo stesso giudice e la stessa rubrica.
+\paragraph{Studi a posteriori delle componenti.} L'importanza di blocchi RowMask23, scale, guadagni e termine low-rank e la quantizzazione di queste ultime tre componenti sono state misurate sul modello già addestrato. Queste prove misurano quanto il modello addestrato dipende da ciascuna componente. Il giudizio delle varianti è stato svolto in sessioni separate da quella dei tre modelli, con lo stesso giudice e la stessa rubrica.
 
 \section{Sviluppi futuri}
 

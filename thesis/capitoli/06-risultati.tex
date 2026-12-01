@@ -106,6 +106,40 @@ Le motivazioni del giudice permettono di descrivere gli errori tipici. I raccont
 
 Questa sezione riporta i risultati dello studio delle componenti descritto nella \autoref{sec:componenti-apprese}, con il metodo della \autoref{sec:metodo-componenti}. Le prove modificano una componente del checkpoint finale di STERA 30M, o più componenti insieme dove indicato, e lasciano invariato il resto.
 
+\paragraph{Blocchi RowMask23.} La \autoref{tab:ablazioni-rowmask}, subito sotto, riporta la NLL sui 300 racconti di prova. Senza i blocchi la NLL passa da $1{,}174$ a $20{,}14$; senza il low-rank a $5{,}81$. La differenza si ritrova in ogni gruppo di proiezioni: togliere i blocchi dal solo embedding, dalla sola attention o dal solo feed-forward porta la NLL a $11{,}14$, $10{,}73$ e $6{,}32$, togliere il low-rank a $2{,}25$, $2{,}72$ e $3{,}93$. Fra le coordinate, base XOR e correzioni sono entrambe indispensabili: senza l'una o senza le altre la NLL supera quella di una distribuzione uniforme ($10{,}82$), e per la base basta azzerare il $2{,}1\%$ dei valori del modello. Senza la diagonale la NLL è $1{,}302$. Poiché le famiglie hanno dimensioni diverse, la tabella riporta anche un confronto a parità di valori azzerati per blocco: 127 per la base XOR ($11{,}13$), 128 per la diagonale ($1{,}302$) e 127 delle correzioni, scelte a caso ($1{,}43$ -- $1{,}59$ su tre semi) oppure le più grandi in valore assoluto ($4{,}56$). Le famiglie hanno ruoli diversi nel blocco: un valore della base entra in 128 caselle, uno della diagonale e una correzione in una sola.
+
+I valori delle correzioni non sono intercambiabili. Azzerando il $10\%$ più piccolo la NLL sale dello $0{,}7\%$, azzerandone altrettante a caso di oltre il $57\%$ con ciascuno dei tre semi. Infine, la migliore approssimazione low-rank della parte strutturata, nel senso dei minimi quadrati, con quasi lo stesso numero di valori (\num{15667968} contro \num{15721200}) ne conserva il $70\%$ dell'energia, ma porta la NLL a $7{,}52$: i blocchi del modello addestrato contengono informazione che la loro migliore approssimazione low-rank della stessa dimensione non conserva.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lr}
+\toprule
+Prova & NLL TEST \\
+\midrule
+Modello addestrato & $1{,}174$ \\
+\midrule
+\rowcolor{steraArancio!12} Senza blocchi RowMask23 & $20{,}137$ \\
+Senza low-rank & $5{,}813$ \\
+Blocchi sostituiti dalla loro approssimazione low-rank & $7{,}522$ \\
+\midrule
+Senza diagonale & $1{,}302$ \\
+\rowcolor{steraArancio!12} Senza base XOR & $11{,}133$ \\
+\rowcolor{steraArancio!12} Senza correzioni & $11{,}348$ \\
+\midrule
+Senza 127 correzioni per blocco, a caso & $1{,}430$ -- $1{,}587$ \\
+Senza 127 correzioni per blocco, le più grandi & $4{,}558$ \\
+\midrule
+Senza il $10\%$ delle correzioni, le più piccole & $1{,}183$ \\
+Senza il $10\%$ delle correzioni, a caso & $1{,}844$ -- $1{,}941$ \\
+Senza il $25\%$ delle correzioni, le più piccole & $1{,}297$ \\
+Senza il $25\%$ delle correzioni, a caso & $3{,}570$ -- $3{,}719$ \\
+\bottomrule
+\end{tabular}
+\caption{NLL di STERA 30M sui 300 racconti di prova modificando i blocchi RowMask23 del modello addestrato, calcolata con le matrici dense equivalenti su MLX. Per le prove a caso sono riportati il minimo e il massimo su tre semi. In arancione le prove peggiori della distribuzione uniforme.}
+\label{tab:ablazioni-rowmask}
+\end{table}
+
 \paragraph{Scale e guadagni.} La \autoref{tab:ablazioni-scale-guadagni}, subito sotto, riporta la NLL sui 300 racconti di prova. Riportare le scale a $1$ porta la NLL da $1{,}174$ a $4{,}42$; riportare i guadagni a $1$ la porta a $11{,}38$, oltre il valore di una distribuzione uniforme sul vocabolario ($10{,}82$). Scale e guadagni valgono insieme meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Rappresentati con 8 bit cambiano invece la NLL rispettivamente dello $0{,}02\%$ e dello $0{,}17\%$; la variazione dei guadagni è maggiore perché pochi valori molto grandi (\autoref{fig:guadagni-appresi}) riducono la risoluzione di una sola scala di quantizzazione per matrice.
 
 \begin{table}[H]
@@ -163,6 +197,7 @@ Rango usato & NLL TEST & Racconti corretti & Risparmio vs forma densa \\
 \begin{itemize}
 \item \textbf{H1 è confermata.} La NLL su DEV scende durante tutto il training e la NLL sui racconti TEST è la più bassa fra i tre modelli confrontati.
 \item \textbf{H4 è confermata rispetto a TinyStories-8M; rispetto a TinyStories-33M la differenza non è significativa.} STERA 30M scrive racconti corretti nel 44\% dei casi, il doppio di TinyStories-8M e 4 punti in meno di TinyStories-33M, che ha più del doppio dei parametri memorizzati.
+\item \textbf{I blocchi RowMask23 sono essenziali per il modello addestrato}: senza di essi la NLL passa da $1{,}174$ a $20{,}14$, e la loro migliore approssimazione low-rank, a parità di valori, non li sostituisce ($7{,}52$).
 \item \textbf{La quantizzazione del low-rank non riduce la qualità in modo significativo}: NLL $+0{,}007\%$ e racconti corretti $41{,}3\%$ contro $44{,}0\%$, differenza non significativa.
 \end{itemize}
 

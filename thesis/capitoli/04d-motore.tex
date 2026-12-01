@@ -33,7 +33,7 @@ Le coordinate di un blocco sono memorizzate in un unico vettore di lunghezza \nu
 \label{sec:motori-inferenza}
 
 \subsection{Linguaggio e piattaforma}
-I motori di inferenza sono scritti in Python con MLX, la libreria di calcolo di Apple per i chip della serie M. Le operazioni che non esistono in MLX sono scritte come kernel nel linguaggio Metal della GPU e compilate a tempo di esecuzione attraverso l'interfaccia \texttt{mx.fast.metal\_kernel} di MLX. I motori sono due: il motore denso, che espande una volta tutte le matrici e usa i prodotti di MLX, e il motore compatto, che applica le proiezioni direttamente alle coordinate. Entrambi leggono gli stessi pesi FP32 del checkpoint finale.
+I motori di inferenza sono scritti in Python con MLX \cite{hannun2023mlx}, la libreria di calcolo di Apple per i chip della serie M. Le operazioni che non esistono in MLX sono scritte come kernel nel linguaggio Metal della GPU e compilate a tempo di esecuzione attraverso l'interfaccia \texttt{mx.fast.metal\_kernel} di MLX. I motori sono due: il motore denso, che espande una volta tutte le matrici e usa i prodotti di MLX, e il motore compatto, che applica le proiezioni direttamente alle coordinate. Entrambi leggono gli stessi pesi FP32 del checkpoint finale.
 
 All'avvio il motore compatto riordina le correzioni di ogni blocco: la correzione $e_{i,k}$ passa dalla posizione $255+23(i-1)+k$ del training alla posizione $255+127k+(i-1)$. Il riordino non cambia nessun valore; serve perché i 127 thread che elaborano le righe di un blocco leggano, per ogni $k$, correzioni contigue in memoria.
 

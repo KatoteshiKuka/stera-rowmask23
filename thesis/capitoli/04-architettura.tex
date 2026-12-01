@@ -134,7 +134,35 @@ Sampling della continuazione $i$, con $i$ da 0 a 299 & $202611240902+1009\,i$ \\
 \section{Le componenti apprese e la loro importanza}
 \label{sec:componenti-apprese}
 
-Il \autoref{cap:capitoli/03-formalismo} ha definito scale, guadagni e termine low-rank e il criterio con cui sono applicati. Questa sezione mostra che cosa ne ha fatto il training di STERA 30M e descrive lo studio con cui misuriamo quanto il modello addestrato dipenda da ciascuna componente. Il metodo dello studio è descritto nella \autoref{sec:metodo-componenti}; i risultati completi, con le tabelle della variazione della NLL e della qualità dei racconti al variare delle componenti, sono nella \autoref{sec:risultati-componenti}.
+Il \autoref{cap:capitoli/03-formalismo} ha definito i blocchi RowMask23, le scale, i guadagni e il termine low-rank e il criterio con cui sono applicati. Questa sezione mostra che cosa ne ha fatto il training di STERA 30M e descrive lo studio con cui misuriamo quanto il modello addestrato dipenda da ciascuna componente. Il metodo dello studio è descritto nella \autoref{sec:metodo-componenti}; i risultati completi, con le tabelle della variazione della NLL e della qualità dei racconti al variare delle componenti, sono nella \autoref{sec:risultati-componenti}.
+
+\subsection{I blocchi RowMask23}
+\label{sec:studio-rowmask}
+
+\subsubsection{Valori appresi}
+Tutte le coordinate partono da valori casuali con la stessa distribuzione, una normale di media nulla e deviazione standard $\sigma_0/\sqrt{1+2921/16384}\approx 0{,}018$, con $\sigma_0=0{,}02$ (\autoref{sec:init-coordinate}). La \autoref{fig:coordinate-apprese}, subito sotto, confronta questa distribuzione con quella delle coordinate al termine del training, separata per famiglia (diagonale, base XOR e correzioni) e per gruppo di proiezioni.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figure/formalismo/coordinate_apprese.pdf}
+\caption{Distribuzione delle coordinate RowMask23 di STERA 30M al termine del training, per famiglia di coordinate e per gruppo di proiezioni, in scala logaritmica. La linea punteggiata è la distribuzione iniziale. Nell'embedding circa il $5\%$ delle coordinate della diagonale e delle correzioni cade fuori dall'intervallo mostrato.}
+\label{fig:coordinate-apprese}
+\end{figure}
+
+Come mostra la \autoref{fig:coordinate-apprese}, l'embedding è il gruppo che si allontana di più dai valori iniziali: le correzioni e la diagonale hanno una deviazione standard fra 15 e 16 volte quella di partenza, la base XOR di 5 volte. Nell'attention e nel feed-forward correzioni e diagonale si allargano di 2,4 volte, mentre la base resta larga quasi quanto all'inizio. Ciò non vuol dire che non sia cambiata: rigenerando i valori iniziali dal seme del training, la distanza quadratica media fra valori iniziali e finali della base è di $1{,}2$ volte la deviazione standard iniziale nell'attention e di $1{,}0$ nel feed-forward, e riportare la base ai valori iniziali porta la NLL a $10{,}92$ (le correzioni a $10{,}76$, la diagonale a $1{,}31$). Il training ha quindi imparato valori nuovi in tutte e tre le famiglie, anche nella base XOR, la cui distribuzione somiglia a quella di partenza.
+
+\subsubsection{Quanta parte dei pesi descrivono}
+Ogni proiezione è la somma della parte strutturata $\mathrm{diag}(g_{\mathrm{out}})\,\widetilde W\,\mathrm{diag}(g_{\mathrm{in}})$ e del termine $UV^\top$. Per vedere dove il training ha messo i valori confrontiamo le loro energie, cioè le somme dei quadrati degli elementi. La parte strutturata ha il $79\%$ dell'energia della proiezione nelle matrici dell'attention e il $71\%$ in quelle del feed-forward; nell'embedding la sua energia è paragonabile a quella dell'intera matrice, perché i due termini si compensano in parte. Al suo interno la diagonale vale fra il $2\%$ e il $3\%$, mentre base XOR e correzioni si dividono il resto: la base ne ha il $38\%$ nell'embedding, il $54\%$ nell'attention e il $43\%$ nel feed-forward. La base XOR conta però \num{628650} coordinate, il $2{,}1\%$ dei valori di STERA 30M, contro le \num{14458950} delle correzioni, il $47{,}6\%$: con 127 valori per blocco condivisi lungo le diagonali generalizzate descrive una quota di energia vicina a quella delle correzioni.
+
+\subsubsection{Studio dell'importanza}
+L'energia dice quanto è grande una componente, non quanto serve. Per misurarlo modifichiamo il checkpoint finale con quattro prove. Le componenti che si sommano, come i blocchi e il low-rank, si tolgono ponendole a 0; quelle che moltiplicano, come le scale e i guadagni, riportandole a 1.
+\begin{itemize}
+\item \textbf{Rimozione dei blocchi.} Togliamo la parte strutturata e lasciamo il solo low-rank, e viceversa, in tutte le proiezioni o soltanto nell'embedding, nell'attention o nel feed-forward.
+\item \textbf{Rimozione di una famiglia di coordinate.} Azzeriamo la diagonale, la base XOR o le correzioni.
+\item \textbf{Riduzione delle correzioni.} In ogni blocco azzeriamo il $10\%$ o il $25\%$ delle correzioni: le più piccole in valore assoluto oppure altrettante scelte a caso.
+\item \textbf{Sostituzione.} Al posto della parte strutturata mettiamo la sua migliore approssimazione low-rank con non più valori delle coordinate, e verifichiamo se un secondo termine low-rank può prenderne il posto.
+\end{itemize}
+Il modello addestrato non funziona senza i blocchi RowMask23, e in ogni gruppo di proiezioni toglierli costa più che togliere il low-rank. Base XOR e correzioni sono entrambe indispensabili, e un low-rank con un numero di valori quasi uguale, ricavato dalla parte strutturata, non la sostituisce. I risultati sono nella \autoref{sec:risultati-componenti}.
 
 \subsection{Le scale}
 

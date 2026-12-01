@@ -1,0 +1,54 @@
+{
+ "distance_from_initial": {
+  "embedding/diagonal": {
+   "correlation": 0.0016252940906164813,
+   "rms_change_over_initial_sd": 17.490373611450195,
+   "final_sd_over_initial_sd": 16.062339782714844
+  },
+  "embedding/xor_base": {
+   "correlation": 0.049700361076995776,
+   "rms_change_over_initial_sd": 5.0845513343811035,
+   "final_sd_over_initial_sd": 4.864076137542725
+  },
+  "embedding/corrections": {
+   "correlation": 5.563575596814234e-05,
+   "rms_change_over_initial_sd": 16.0985107421875,
+   "final_sd_over_initial_sd": 14.817917823791504
+  },
+  "attention/diagonal": {
+   "correlation": 0.05358848290357734,
+   "rms_change_over_initial_sd": 2.545123815536499,
+   "final_sd_over_initial_sd": 2.394634246826172
+  },
+  "attention/xor_base": {
+   "correlation": 0.37505988148064423,
+   "rms_change_over_initial_sd": 1.1918706893920898,
+   "final_sd_over_initial_sd": 1.1240484714508057
+  },
+  "attention/corrections": {
+   "correlation": 0.04937247371300586,
+   "rms_change_over_initial_sd": 2.5436012744903564,
+   "final_sd_over_initial_sd": 2.388676881790161
+  },
+  "feed_forward/diagonal": {
+   "correlation": 0.05501873286724826,
+   "rms_change_over_initial_sd": 2.5270633697509766,
+   "final_sd_over_initial_sd": 2.37642765045166
+  },
+  "feed_forward/xor_base": {
+   "correlation": 0.4367765339165816,
+   "rms_change_over_initial_sd": 1.0316566228866577,
+   "final_sd_over_initial_sd": 0.9418044090270996
+  },
+  "feed_forward/corrections": {
+   "correlation": 0.05366980246356481,
+   "rms_change_over_initial_sd": 2.518141746520996,
+   "final_sd_over_initial_sd": 2.3653552532196045
+  }
+ },
+ "nll_test_back_to_initial": {
+  "diagonal": 1.3075310406732938,
+  "xor_base": 10.916953354236655,
+  "corrections": 10.757494964391203
+ }
+}

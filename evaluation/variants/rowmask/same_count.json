@@ -1,0 +1,15 @@
+{
+ "nll_test": {
+  "xor_base_127": 11.132879131004067,
+  "diagonal_128": 1.3021296479082423,
+  "largest_127_corrections": 4.558001801791242,
+  "random_127_corrections_seed0": 1.4295101032879332,
+  "random_127_corrections_seed1": 1.4586019469990081,
+  "random_127_corrections_seed2": 1.5871843560367977
+ },
+ "energy_per_value_relative_to_corrections": {
+  "diagonal": 1.0456505802001248,
+  "xor_base": 14.496255253779534,
+  "corrections": 1.0
+ }
+}

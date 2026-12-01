@@ -1,0 +1,51 @@
+{
+ "nll_test": {
+  "trained_model": 1.1739974818357704,
+  "no_rowmask": 20.13702976221992,
+  "no_low_rank": 5.812993911920178,
+  "no_diagonal": 1.3021296479082423,
+  "no_xor_base": 11.132879131004067,
+  "no_corrections": 11.34841185934623,
+  "no_rowmask_in_embedding": 11.140106783127385,
+  "no_low_rank_in_embedding": 2.245641162724781,
+  "no_rowmask_in_attention": 10.728380929998968,
+  "no_low_rank_in_attention": 2.7189288186251224,
+  "no_rowmask_in_feed_forward": 6.323019324392516,
+  "no_low_rank_in_feed_forward": 3.9271825273774663,
+  "drop_smallest_10pct_corrections": 1.1825034600447137,
+  "drop_random_10pct_corrections_seed0": 1.8443886017301032,
+  "drop_random_10pct_corrections_seed1": 1.9194483820414865,
+  "drop_random_10pct_corrections_seed2": 1.9405123402193925,
+  "drop_smallest_25pct_corrections": 1.2970860699347133,
+  "drop_random_25pct_corrections_seed0": 3.569602005923718,
+  "drop_random_25pct_corrections_seed1": 3.7192082018532453,
+  "drop_random_25pct_corrections_seed2": 3.6178541645956157,
+  "rowmask_replaced_by_low_rank_same_values": 7.522202156710449
+ },
+ "energy": {
+  "low_rank_values": 15667968,
+  "rowmask_values": 15721200,
+  "energy_kept": 0.6972774133881107,
+  "embedding": {
+   "structured_over_total": 1.017867908131216,
+   "low_rank_over_total": 0.19622120645690153,
+   "diagonal": 0.028029698198166333,
+   "xor_base": 0.37901399782769046,
+   "corrections": 0.6109093818521051
+  },
+  "attention": {
+   "structured_over_total": 0.7855546820925765,
+   "low_rank_over_total": 0.16596317717311912,
+   "diagonal": 0.019206587336747672,
+   "xor_base": 0.5365880319066517,
+   "corrections": 0.4254082054323208
+  },
+  "feed_forward": {
+   "structured_over_total": 0.7123624612264648,
+   "low_rank_over_total": 0.2180412576880029,
+   "diagonal": 0.023869317486306624,
+   "xor_base": 0.4278128727553446,
+   "corrections": 0.5471191194852025
+  }
+ }
+}
