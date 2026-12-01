@@ -4,8 +4,7 @@ F10 is only a resource reference (memory, disk reads) for the comparison with Qw
 it is NOT a trained model. It widens STERA 30M by a factor F=10 (hidden size 7,680, 160 heads,
 feed-forward 30,720, 6 layers, same vocabulary): 4.63 billion values in the dense-equivalent form.
 
-Deterministic rule, using IEEE arithmetic only (no trigonometric functions), so the file is
-bit-identical on every machine:
+Deterministic rule, using IEEE arithmetic only (no trigonometric functions):
   - every new block (r, c) copies the coordinates of the trained block (r mod R, c mod C), divided by F
     and perturbed by a small combination of two other coordinates of the same block, with a pseudo-random
     coefficient taken from an integer hash of (block, index), so that every block has its own coordinates;

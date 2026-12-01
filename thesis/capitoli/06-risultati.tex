@@ -45,8 +45,8 @@ Nel pannello (a) della \autoref{fig:narrativa-3modelli} ogni barra è la quota d
 
 \begin{table}[htbp]
 \centering
-\small
-\begin{tabular}{lrrrrrr}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Modello & Corretti & IC 95\% & Grammatica & Coerenza & Trama \\
 \midrule
@@ -54,7 +54,7 @@ TinyStories-8M & 65/300 (21,7\%) & [17,4; 26,7] & 7,43 & 4,74 & 4,96 \\
 \textbf{STERA 30M} & \textbf{132/300 (44,0\%)} & [38,5; 49,7] & 7,67 & 5,26 & 5,37 \\
 TinyStories-33M & 145/300 (48,3\%) & [42,7; 54,0] & 7,91 & 5,54 & 5,49 \\
 \midrule
-STERA 30M, low-rank a 8 bit$^{*}$ & 124/300 (41,3\%) & [35,9; 47,0] & 7,88 & 5,41 & 5,42 \\
+STERA 30M, low-rank 8 bit$^{*}$ & 124/300 (41,3\%) & [35,9; 47,0] & 7,88 & 5,41 & 5,42 \\
 \bottomrule
 \end{tabular}
 \caption{Racconti corretti con intervallo di Wilson e voti medi (scala 1--10) assegnati dal giudice per grammatica, coerenza e trama. $^{*}$Variante di STERA 30M con i soli fattori $U$ e $V$ quantizzati a 8 bit (\autoref{sec:studio-basso-rango}), valutata in una sessione separata con lo stesso giudice e la stessa rubrica.}
@@ -84,12 +84,12 @@ Poiché i tre modelli continuano gli stessi prompt, il confronto più informativ
 \toprule
 Confronto & Differenza & IC 95\% & Solo A / solo B & $p$ (Holm) \\
 \midrule
-STERA 30M $-$ TinyStories-8M & $+22{,}3$ & $[+15{,}3;\,+29{,}3]$ & 98 / 31 & $<10^{-8}$ \\
-STERA 30M $-$ TinyStories-33M & $-4{,}3$ & $[-12{,}0;\,+3{,}7]$ & 66 / 79 & 0,32 \\
-TinyStories-33M $-$ TinyStories-8M & $+26{,}7$ & $[+19{,}7;\,+33{,}7]$ & 109 / 29 & $<10^{-10}$ \\
+STERA 30M $-$ TS-8M & $+22{,}3$ & $[+15{,}3;\,+29{,}3]$ & 98 / 31 & $<10^{-8}$ \\
+STERA 30M $-$ TS-33M & $-4{,}3$ & $[-12{,}0;\,+3{,}7]$ & 66 / 79 & 0,32 \\
+TS-33M $-$ TS-8M & $+26{,}7$ & $[+19{,}7;\,+33{,}7]$ & 109 / 29 & $<10^{-10}$ \\
 \bottomrule
 \end{tabularx}
-\caption{Differenze appaiate nella quota di racconti corretti, in punti percentuali. ``Solo A / solo B'' conta i prompt in cui è corretto solo il primo o solo il secondo modello; il valore $p$ è quello del test esatto di McNemar con correzione di Holm sui tre confronti.}
+\caption{Differenze appaiate nella quota di racconti corretti, in punti percentuali; TS indica TinyStories. ``Solo A / solo B'' conta i prompt in cui è corretto solo il primo o solo il secondo modello; il valore $p$ è quello del test esatto di McNemar con correzione di Holm sui tre confronti.}
 \label{tab:appaiati-3modelli}
 \end{table}
 
@@ -106,7 +106,7 @@ Le motivazioni del giudice permettono di descrivere gli errori tipici. I raccont
 
 Questa sezione riporta i risultati dello studio delle componenti descritto nella \autoref{sec:componenti-apprese}, con il metodo della \autoref{sec:metodo-componenti}. Tutte le prove modificano una sola componente del checkpoint finale di STERA 30M e lasciano invariato il resto.
 
-\paragraph{Scale e guadagni.} La \autoref{tab:ablazioni-scale-guadagni}, subito sotto, riporta la NLL sui 300 racconti di prova. Riportare le scale a $1$ porta la NLL da $1{,}174$ a $4{,}42$; riportare i guadagni a $1$ la porta a $11{,}38$, oltre il valore di una distribuzione uniforme sul vocabolario ($10{,}82$). Scale e guadagni valgono insieme meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Rappresentati con 8 bit cambiano invece la NLL di pochi centesimi di punto percentuale; la variazione dei guadagni è maggiore perché pochi valori molto grandi (\autoref{fig:guadagni-appresi}) riducono la risoluzione di una sola scala di quantizzazione per matrice.
+\paragraph{Scale e guadagni.} La \autoref{tab:ablazioni-scale-guadagni}, subito sotto, riporta la NLL sui 300 racconti di prova. Riportare le scale a $1$ porta la NLL da $1{,}174$ a $4{,}42$; riportare i guadagni a $1$ la porta a $11{,}38$, oltre il valore di una distribuzione uniforme sul vocabolario ($10{,}82$). Scale e guadagni valgono insieme meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Rappresentati con 8 bit cambiano invece la NLL rispettivamente dello $0{,}02\%$ e dello $0{,}17\%$; la variazione dei guadagni è maggiore perché pochi valori molto grandi (\autoref{fig:guadagni-appresi}) riducono la risoluzione di una sola scala di quantizzazione per matrice.
 
 \begin{table}[H]
 \centering
@@ -123,7 +123,7 @@ Guadagni a 8 bit & $1{,}1760$ & $+0{,}17\%$ \\
 Scale, guadagni e low-rank a 8 bit & $1{,}1765$ & $+0{,}21\%$ \\
 \bottomrule
 \end{tabular}
-\caption{NLL di STERA 30M sui 300 racconti di prova modificando una componente alla volta, calcolata su CPU. Nelle prove a 8 bit scale e guadagni hanno una scala di quantizzazione per matrice, il low-rank una per colonna.}
+\caption{NLL di STERA 30M sui 300 racconti di prova modificando una componente alla volta e, nell'ultima riga, tre insieme, calcolata su CPU. Nelle prove a 8 bit scale e guadagni hanno una scala di quantizzazione per matrice, il low-rank una per colonna.}
 \label{tab:ablazioni-scale-guadagni}
 \end{table}
 
@@ -162,7 +162,7 @@ Rango usato & NLL TEST & Racconti corretti & Risparmio vs forma densa \\
 
 \begin{itemize}
 \item \textbf{H1 è confermata.} La NLL su DEV scende durante tutto il training e la NLL sui racconti TEST è la più bassa fra i tre modelli confrontati.
-\item \textbf{H4 è confermata.} STERA 30M scrive racconti corretti nel 44\% dei casi, il doppio di TinyStories-8M, e con una differenza non significativa rispetto a TinyStories-33M, che ha più del doppio dei parametri memorizzati.
+\item \textbf{H4 è confermata rispetto a TinyStories-8M; rispetto a TinyStories-33M la differenza non è significativa.} STERA 30M scrive racconti corretti nel 44\% dei casi, il doppio di TinyStories-8M e 4 punti in meno di TinyStories-33M, che ha più del doppio dei parametri memorizzati.
 \item \textbf{La quantizzazione del low-rank non riduce la qualità in modo significativo}: NLL $+0{,}007\%$ e racconti corretti $41{,}3\%$ contro $44{,}0\%$, differenza non significativa.
 \end{itemize}
 

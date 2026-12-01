@@ -98,7 +98,17 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=str(ROOT), **k)
 
+    def allowed(self):
+        """Only this page may talk to the server: reject foreign hosts (DNS rebinding) and cross-site requests (CSRF)."""
+        hosts = (f"localhost:{PORT}", f"127.0.0.1:{PORT}")
+        origin = self.headers.get("Origin")
+        if (self.headers.get("Host") in hosts and (origin is None or origin in tuple("http://" + h for h in hosts))
+                and self.headers.get("Sec-Fetch-Site", "none") in ("none", "same-origin")):
+            return True
+        self.send_error(403); return False
+
     def do_GET(self):
+        if not self.allowed(): return
         if self.path.startswith("/stato"):
             b = json.dumps(state).encode()
             self.send_response(200)
@@ -134,7 +144,11 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
 
+    def do_HEAD(self):
+        if self.allowed(): super().do_HEAD()
+
     def do_POST(self):
+        if not self.allowed(): return
         from urllib.parse import unquote
         n = int(self.headers.get("Content-Length", 0)); body = self.rfile.read(n)
         if self.path.startswith("/salva?p="):

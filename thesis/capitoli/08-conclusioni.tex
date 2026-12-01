@@ -5,14 +5,17 @@ Questa tesi ha proposto e valutato STERA, una parametrizzazione strutturata dei 
 \begin{table}[htbp]
 \centering
 \small
-\begin{tabularx}{\linewidth}{lX>{\raggedright\arraybackslash}p{3.4cm}}
+\begin{tabularx}{\linewidth}{lX>{\raggedright\arraybackslash}p{4.6cm}}
 \toprule
 & Evidenza principale & Esito \\
 \midrule
 H1 & NLL TEST 1,174, inferiore a TinyStories-8M (1,515) e TinyStories-33M (1,324) & Confermata \\
+\addlinespace
 H2 & $-80{,}6\%$ garantito dai blocchi RowMask23; 121,385~MB in FP32 contro 330,885~MB dell'espansione densa ($-63{,}3\%$) e 274,056~MB di TinyStories-33M ($-55{,}7\%$); 86,1~MB con il low-rank a 8 bit & Confermata \\
-H3 & Decode $-34{,}8\%$ rispetto al motore denso sugli stessi pesi, con token identici, costante fra 32 e 384 token in ingresso; richiesta completa più breve in tutte le 30 coppie & Confermata \\
-H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata: superiore a TinyStories-8M, nessuna differenza significativa da TinyStories-33M \\
+\addlinespace
+H3 & Decode $-34{,}8\%$ rispetto al motore denso sugli stessi pesi, con token identici, costante fra 32 e 384 token in ingresso; richiesta completa più breve in tutte le 30 coppie & Confermata per il decode \\
+\addlinespace
+H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a TinyStories-8M; differenza non significativa rispetto a TinyStories-33M \\
 \bottomrule
 \end{tabularx}
 \caption{Sintesi delle ipotesi della tesi e del loro esito.}

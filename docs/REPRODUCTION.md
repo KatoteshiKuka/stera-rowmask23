@@ -225,8 +225,8 @@ built with `systems/benchmark/lossless_archive/steraf32_byteplane.py` and restor
 ### 6.1 Fictitious STERA F10 model (resource comparison with Qwen3.5-9B)
 
 F10 is not trained: it only serves to compare execution resources. It is generated from the final checkpoint by a
-deterministic script; the file is bit-identical on every machine and Python version (the script writes the `.npz`
-container with a fixed byte layout):
+deterministic script, which writes the `.npz` container with a fixed byte layout (the published hash was obtained
+with Python 3.9 and reproduced with Python 3.11 on the same Mac):
 
 ```bash
 python systems/f10/generate_f10.py systems/models/H122000_fp32_weights.npz systems/models/F10_H122000.npz

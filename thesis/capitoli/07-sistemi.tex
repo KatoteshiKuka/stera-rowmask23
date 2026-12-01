@@ -87,6 +87,7 @@ I due motori MLX/Metal eseguono gli stessi pesi, quelli del checkpoint finale di
 
 \begin{table}[htbp]
 \centering
+\small
 \begin{tabular}{lrrr}
 \toprule
 Motore & TTFT (ms) & Decode (tok/s) & Totale (s) \\
@@ -168,7 +169,7 @@ Nel prefill tutti i token dell'ingresso usano gli stessi pesi e il costo è domi
 \small
 \begin{tabular}{rrrrr}
 \toprule
-Token in ingresso & Prodotto diretto & Espansione al bisogno & Espansione, rango 8 bit & Denso \\
+\makecell{Token in\\ingresso} & \makecell{Prodotto\\diretto} & \makecell{Espansione\\al bisogno} & \makecell{Espansione,\\rango 8 bit} & Denso \\
 \midrule
 32 & 13,8 & 18,3 & 18,0 & 10,5 \\
 64 & 19,3 & 19,3 & 19,6 & 11,6 \\
@@ -195,7 +196,7 @@ Combinando espansione al bisogno nel prefill e low-rank a 8 bit, STERA 30M compl
 
 Le misure precedenti riguardano un modello piccolo, che entra comodamente in memoria. Per vedere che cosa cambia quando i pesi si avvicinano al limite del dispositivo confrontiamo due modelli di taglia simile: Qwen3.5-9B, un modello pubblico addestrato, e STERA F10, un modello fittizio costruito con la parametrizzazione STERA.
 
-\paragraph{Che cosa è F10.} F10 è STERA 30M allargato dieci volte: hidden size \num{7680}, 160 head, feed-forward \num{30720}, sei layer e lo stesso vocabolario, per \num{898109280} coordinate e \num{4633067520} valori nella forma densa equivalente. È generato da uno script deterministico a partire dal checkpoint finale di STERA 30M: ogni blocco nuovo copia le coordinate di un blocco addestrato, divise per dieci e leggermente perturbate, così che ogni blocco abbia coordinate proprie. Il file generato è identico bit per bit su ogni macchina ed è identificato dalla sua impronta. \textbf{F10 non è addestrato}: serve solo come termine di confronto delle risorse necessarie all'esecuzione, e le sue generazioni non hanno valore linguistico. È eseguito con il motore compatto del \autoref{cap:capitoli/04d-motore}.
+\paragraph{Che cosa è F10.} F10 è STERA 30M allargato dieci volte: hidden size \num{7680}, 160 head, feed-forward \num{30720}, sei layer e lo stesso vocabolario, per \num{898109280} coordinate e \num{4633067520} valori nella forma densa equivalente. È generato da uno script deterministico a partire dal checkpoint finale di STERA 30M: ogni blocco nuovo copia le coordinate di un blocco addestrato, divise per dieci e leggermente perturbate, così che ogni blocco abbia coordinate proprie. Il file si rigenera con lo script ed è identificato dalla sua impronta. \textbf{F10 non è addestrato}: serve solo come termine di confronto delle risorse necessarie all'esecuzione, e le sue generazioni non hanno valore linguistico. È eseguito con il motore compatto del \autoref{cap:capitoli/04d-motore}.
 
 \paragraph{Soglia di memoria.} I pesi compatti di F10 occupano \num{4002707952} byte, cioè 3,73~GiB. La sua forma densa occuperebbe 17,32~GiB, più dei 16~GiB del dispositivo, e Qwen3.5-9B in BF16 ne occupa 16,68 (\autoref{fig:soglia-ram-f10}).
 
@@ -219,12 +220,12 @@ Contesto (token) & KV cache & Decode (token/s) & Tempo per token (ms) & Memoria 
 \midrule
 128 & FP32 & 12,6 & 79 & 4,0 \\
 512 & FP32 & 12,3 & 81 & 4,3 \\
-\num{2000} & FP32 & 11,5 & 87 & 4,3 \\
-\num{8000} & FP32 & 9,2 & 109 & 5,3 \\
-\num{16000} & FP32 & 7,4 & 136 & 6,7 \\
+\num{2000} & FP32 & 11,4 & 87 & 4,3 \\
+\num{8000} & FP32 & 9,1 & 109 & 5,3 \\
+\num{16000} & FP32 & 7,3 & 136 & 6,7 \\
 \num{32000} & FP32 & 5,1 & 196 & 9,6 \\
 \num{32000} & FP16 & 6,0 & 166 & 6,7 \\
-\num{64000} & FP16 & 3,9 & 257 & 9,6 \\
+\num{64000} & FP16 & 3,9 & 257 & 9,5 \\
 \bottomrule
 \end{tabular}
 \caption{Decode del modello fittizio STERA F10 con pesi residenti al variare del contesto. Mediane di tre esecuzioni a sistema scarico, 24 token ciascuna; la memoria è il picco occupato sulla GPU da pesi e KV cache.}
@@ -233,7 +234,7 @@ Contesto (token) & KV cache & Decode (token/s) & Tempo per token (ms) & Memoria 
 
 Come mostra la \autoref{tab:f10-contesto}, fino a \num{2000} token il tempo per token resta intorno agli 80~ms, perché è dominato dalla lettura dei pesi. Oltre, cresce con il contesto, perché a ogni token l'attention deve leggere tutte le posizioni della cache: a \num{32000} token il decode scende a circa 5 token/s e a \num{64000} a circa 4. La memoria cresce nello stesso modo, da 4,0 a 9,6~GiB, e resta sempre dentro i 16~GiB del dispositivo. La cache in FP16 dimezza lo spazio della cache e rende il decode più rapido, perché ci sono meno byte da leggere.
 
-\paragraph{Limiti della misura e sua affidabilità.} La misura ha due limiti. La KV cache è riempita direttamente con valori di prova, invece che dall'elaborazione di un prompt reale, quindi il TTFT a contesto lungo non è misurato. F10 non è addestrato, quindi la misura non dice nulla sulla qualità a contesto lungo. La misura resta affidabile per ciò che descrive, cioè memoria e tempo per token: le operazioni di un passo di decode dipendono dal numero di posizioni nella cache e non dai valori che contiene, e una prova di controllo in cui il modello riempie la cache generando \num{8000} token ha dato, allo stesso stato termico del dispositivo, un tempo per token entro il $4\%$ di quello misurato. Tutte le misure sono eseguite sulla GPU del dispositivo reale, con il modello letto dal file generato.
+\paragraph{Limiti della misura e sua affidabilità.} La misura ha due limiti. La KV cache è riempita direttamente con valori di prova, invece che dall'elaborazione di un prompt reale, quindi il TTFT a contesto lungo non è misurato. F10 non è addestrato, quindi la misura non dice nulla sulla qualità a contesto lungo. La misura resta affidabile per ciò che descrive, cioè memoria e tempo per token: le operazioni di un passo di decode dipendono dal numero di posizioni nella cache e non dai valori che contiene, e una prova di controllo in cui il modello riempie la cache generando \num{8000} token ha dato un tempo per token di 120~ms, dentro l'intervallo osservato nelle tre esecuzioni, fra 107 e 121~ms. Tutte le misure sono eseguite sulla GPU del dispositivo reale, con il modello letto dal file generato.
 
 \paragraph{Qwen3.5-9B con i layer letti dal disco.} Per verificare una strategia reale di esecuzione oltre la memoria è stato eseguito il decoder di Qwen3.5-9B, con pesi BF16, runtime SWLP su PyTorch/MPS, batch 1 e lettura dei layer dall'SSD. Embedding e output head restano in memoria, mentre i blocchi attraversano una finestra di caricamento e prefetch. Il modello è addestrato, ma qui interessa solo il suo costo di esecuzione su memoria limitata: non è un riferimento per la qualità narrativa di STERA 30M.
 
@@ -268,7 +269,7 @@ Dove stanno i pesi & tutti in memoria & layer letti dal disco \\
 Modello addestrato & no & sì \\
 Decode, contesto breve (token/s) & 12,6 & 0,153 \\
 Tempo per token, contesto breve & 0,079~s & 6,5~s \\
-Decode a circa 4.000 token (token/s) & 9,2 (a \num{8000}) & 0,147 (a \num{4096}) \\
+Decode, contesto più lungo (token/s) & 9,1 (a \num{8000}) & 0,147 (a \num{4096}) \\
 \bottomrule
 \end{tabular}
 \caption{STERA F10 compatto e Qwen3.5-9B a confronto. Modelli, precisioni e runtime sono diversi: il confronto descrive due regimi di memoria, pesi residenti contro pesi letti dal disco, non la velocità a parità di modello.}

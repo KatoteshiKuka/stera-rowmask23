@@ -113,14 +113,15 @@ Matricola \@matricola
 \newcommand{\generaIndice}{
 	%\fancyhead[L]{\textbf{\rightmark}}
 	\newpage
+	\renewcommand{\tocmark}{\markboth{INDICE}{INDICE}}
 	\tableofcontents
 	\clearpage
 	%\fancyhead[L]{\textbf{\leftmark}}
 }
-\newcommand{\generaIndiceTabelle}{\newpage \listoftables}
-\newcommand{\generaIndiceFigure}{\newpage \listoffigures}
+\newcommand{\generaIndiceTabelle}{\newpage \renewcommand{\lotmark}{\markboth{ELENCO DELLE TABELLE}{ELENCO DELLE TABELLE}}\listoftables}
+\newcommand{\generaIndiceFigure}{\newpage \renewcommand{\lofmark}{\markboth{ELENCO DELLE FIGURE}{ELENCO DELLE FIGURE}}\listoffigures}
 
 % Bibliografia in ordine alfabetico
 \let \OldBib \bibliography
-\renewcommand{\bibliography}[1]{\newpage \markboth{Bibliografia}{Bibliografia} \OldBib{#1}}
+\renewcommand{\bibliography}[1]{\newpage \markboth{BIBLIOGRAFIA}{BIBLIOGRAFIA} \OldBib{#1}}
 \bibliographystyle{unsrt} %acm for numerical order

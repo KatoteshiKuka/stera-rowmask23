@@ -134,16 +134,16 @@ Source: `systems/results/campagne_20261127/f10_contesto/`.
 |---:|---|---:|---:|---:|
 | 128 | FP32 | 12.6 | 79 | 4.0 |
 | 512 | FP32 | 12.3 | 81 | 4.3 |
-| 2,000 | FP32 | 11.5 | 87 | 4.3 |
-| 8,000 | FP32 | 9.2 | 109 | 5.3 |
-| 16,000 | FP32 | 7.4 | 136 | 6.7 |
+| 2,000 | FP32 | 11.4 | 87 | 4.3 |
+| 8,000 | FP32 | 9.1 | 109 | 5.3 |
+| 16,000 | FP32 | 7.3 | 136 | 6.7 |
 | 32,000 | FP32 | 5.1 | 196 | 9.6 |
 | 32,000 | FP16 | 6.0 | 166 | 6.7 |
-| 64,000 | FP16 | 3.9 | 257 | 9.6 |
+| 64,000 | FP16 | 3.9 | 257 | 9.5 |
 
 Controls: with the cache filled by the model itself, one token at a time, the time per token at 8,000 tokens is
 about 120 ms (`controllo_reale_8000.json`); at a fixed context of 8,000 the time per token rises from 107.5 to
-112–121 ms over 13 minutes of continuous decode (`verifica_termica_8000.json`), so the gap is thermal.
+112–121 ms over 13 minutes of continuous decode (`verifica_termica_8000.json`), a range that contains the control value (about 10% above the 109 ms median; the three runs span 107–121 ms).
 
 Qwen3.5-9B in BF16 run with SWLP, layers read from disk, prefetch on, one run per condition, four generated tokens
 (`systems/results/03_f10_ssd_qwen/`):

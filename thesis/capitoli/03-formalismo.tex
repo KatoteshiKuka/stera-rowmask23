@@ -369,11 +369,10 @@ Si somma la \autoref{prop:risparmio-proiezione} sulle proiezioni del modello: l'
 \end{proof}
 
 La seconda forma di $S$ rende esplicito il ruolo di ogni componente: il primo termine è l'$80{,}61\%$ garantito da RowMask23, ridotto della quota $A/(M+A)$ di parametri che non sono matrici; il secondo è il costo di guadagni e low-rank, l'unico che dipende dal rango $r$. Per STERA 30M ($L=6$, $d=768$, $f=3072$, $V=\num{50304}$, $T=\num{2048}$, $r=96$) si ha $M=\num{81100800}$, $R=\num{134016}$, $A=\num{1620480}$ e quindi
-\[
-P = \num{15726150} + \num{134016} + \num{12865536} + \num{1620480} = \num{30346182},
-\qquad D = \num{82721280},
-\qquad S = 63{,}32\%.
-\]
+\begin{gather*}
+P = \num{15726150} + \num{134016} + \num{12865536} + \num{1620480} = \num{30346182},\\
+D = \num{82721280}, \qquad S = 63{,}32\%.
+\end{gather*}
 La \autoref{tab:componenti-stera30m} mostra lo stesso conto per componente: coordinate e low-rank insieme fanno oltre il $94\%$ dei valori memorizzati.
 
 \begin{table}[H]

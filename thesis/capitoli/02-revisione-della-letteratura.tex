@@ -32,6 +32,10 @@ Una matrice $W\in\mathbb{R}^{m\times n}$ di rango $r$ si può scrivere come prod
 
 Oggi la fattorizzazione low-rank è usata soprattutto per l'adattamento: LoRA \cite{hu2022lora} congela i pesi di un modello preaddestrato e addestra solo una correzione $\Delta W = BA$ di rango piccolo. Per costruire un modello da zero la fattorizzazione ha un difetto: limita il rango della matrice, e quindi la dimensione dello spazio in cui la trasformazione può agire. Una matrice di rango 16 in uno spazio di dimensione 512 ignora completamente 496 direzioni dell'ingresso. Come vedremo, le matrici RowMask23 non hanno questo vincolo: pur avendo pochi gradi di libertà, sono in generale a rango pieno.
 
+Fattorizzazione e quantizzazione estrema si possono anche unire. LittleBit \cite{lee2025littlebit} parte da un modello preaddestrato, scompone le matrici dei layer lineari in due fattori low-rank, li binarizza, recupera con scale apprese (per riga, per colonna e per dimensione latente) l'informazione persa nella binarizzazione e corregge l'errore rimasto con un secondo percorso della stessa forma, arrivando a $0{,}1$ bit per peso. LittleBit-2 \cite{lee2026littlebit2} conserva questa forma e migliora l'inizializzazione, ruotando i fattori latenti per allinearli ai valori binari prima del quantization-aware training. Con STERA condividono la fattorizzazione low-rank e le scale apprese, ma comprimono un modello già addestrato e rappresentano le matrici che comprimono con i soli fattori low-rank. STERA addestra da zero, e il suo termine low-rank si somma ai blocchi RowMask23, che non limitano il rango della matrice.
+
+Altri lavori addestrano da zero un termine low-rank affiancato da una parte sparsa, e sono quindi fra i più vicini alla forma della proiezione STERA. SLTrain \cite{han2024sltrain} scrive la matrice come $BA+S$, con le posizioni di $S$ casuali e fissate prima del training; nel forward la matrice densa viene ricomposta. LOST \cite{li2025lost} parte da una matrice casuale: il termine low-rank è inizializzato dalla sua decomposizione ai valori singolari, mentre la parte sparsa è formata da colonne intere della matrice, scelte in base alla componente che il low-rank non rappresenta; fra i due fattori low-rank c'è una funzione non lineare. In STERA la parte che affianca il low-rank è invece il mosaico di blocchi RowMask23, lineare e con correzioni in posizioni deterministiche, che ammette in inferenza il prodotto con la trasformata di Walsh--Hadamard senza ricomporre la matrice.
+
 Una generalizzazione della fattorizzazione è la decomposizione in \emph{tensor train} \cite{novikov2015tensorizing}, che reinterpreta una matrice come tensore a più indici e la scompone in una catena di tensori piccoli. Si ottengono compressioni molto elevate, al prezzo di un calcolo più complesso.
 
 \section{Condivisione dei pesi}
@@ -74,22 +78,26 @@ La \autoref{tab:posizionamento} riassume le principali famiglie discusse e le co
 
 \begin{table}[ht]
 \centering
-\small
-\begin{tabularx}{\linewidth}{Xcccc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.4cm}>{\centering\arraybackslash}p{1.9cm}>{\centering\arraybackslash}p{1.8cm}>{\centering\arraybackslash}p{3.1cm}@{}}
 \toprule
-Famiglia & Rispetto al training & Rango limitato & Prodotto veloce & Rapporto fisso \\
+Famiglia & Rispetto al training & Rango limitato & Prodotto veloce & Compressione fissata \\
 \midrule
 Potatura non strutturata & dopo & no & no & no \\
 Quantizzazione & dopo / durante & no & sì (interi) & sì (bit) \\
 Low-rank ($UV^\top$) & dopo / durante & sì & sì & sì \\
+LittleBit, LittleBit-2 & dopo & sì & sì & sì \\
+SLTrain & durante & no & no & sì \\
+LOST & durante & n.d. & sì & sì \\
 HashedNets & durante & no & no & sì \\
 Circolanti, ACDC & durante & no & sì (FFT) & sì \\
 Butterfly, Monarch & durante & no & sì & sì \\
 BLAST & dopo / durante & sì, a blocchi & sì & sì \\
-\textbf{STERA (blocchi RowMask23)} & \textbf{durante} & \textbf{no} & \textbf{sì (WHT)} & \textbf{sì (19,4\% per blocco)} \\
+\textbf{STERA} (blocchi RowMask23) & \textbf{durante} & \textbf{no} & \textbf{sì (WHT)} & \textbf{sì} (19,4\% per blocco) \\
 \bottomrule
 \end{tabularx}
-\caption{Confronto qualitativo tra le principali famiglie di compressione dei pesi. ``Dopo'' indica una compressione applicata a un modello già addestrato, ``durante'' una struttura imposta ai pesi mentre il modello viene addestrato.}
+\caption{Confronto qualitativo tra le principali famiglie di compressione dei pesi. ``Dopo'' indica una compressione applicata a un modello già addestrato, ``durante'' una struttura imposta ai pesi mentre il modello viene addestrato. ``n.d.'': non definito, perché il layer non equivale al prodotto per una sola matrice.}
 \label{tab:posizionamento}
 \end{table}
 

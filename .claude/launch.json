@@ -5,7 +5,7 @@
       "name": "thesis-preview",
       "runtimeExecutable": "/opt/homebrew/bin/python3",
       "runtimeArgs": [
-        "/Users/andreanardoni/Desktop/STERA-RowMask23/thesis/preview/server.py",
+        "thesis/preview/server.py",
         "8765"
       ],
       "port": 8765,
