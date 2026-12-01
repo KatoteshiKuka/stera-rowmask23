@@ -167,9 +167,19 @@ cd thesis && tectonic -X compile main.tex
 
 The full procedure, with indicative times and intermediate checks, is in [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md).
 
+## License
+
+The source code in this repository is released under the [MIT License](LICENSE).
+The following are not covered by it:
+
+- the text and the figures of the thesis and the slides (`thesis/`, `presentation/`): © 2026 Andrea Nardoni, all rights reserved
+  (the scripts in those folders are under MIT);
+- the Roma Tre thesis class and logos, which belong to their owners;
+- data derived from third parties, listed below.
+
 ## Licenses of the data and reference models
 
-- TinyStories corpus (`roneneldan/TinyStories`): CDLA-Sharing-1.0 license.
+- TinyStories corpus (`roneneldan/TinyStories`) and the prompts and reference stories taken from it: CDLA-Sharing-1.0 license.
 - Reference checkpoints `roneneldan/TinyStories-8M` and `roneneldan/TinyStories-33M`: downloaded from Hugging Face,
   under the licenses stated on their model cards.
 - Figure 2.1 of the thesis reproduces Figure 1 of Vaswani et al. (2017), with attribution (see `thesis/FIGURE_SOURCES.txt`).
