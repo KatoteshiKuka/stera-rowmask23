@@ -76,7 +76,7 @@ La stessa matrice $E$ fornisce quindi sia il vettore d'ingresso di un token sia 
 \section{Training}
 \label{sec:addestramento-stera30m}
 
-\paragraph{Loss.} In ogni posizione con token target $y_t$ la loss è $\mathcal L_t=-\log p_{t,y_t}$, mediata sui token target del batch ed escluso il padding.
+\paragraph{Loss.} In ogni posizione con token target $y_t$ la loss è $\mathcal L_t=-\log p_{t,y_t}$; si media sui token target di ogni sequenza, escluso il padding, e poi sulle sequenze del batch.
 
 \paragraph{Backpropagation nel modello.} Il gradiente parte dai logit: rispetto al logit del token $v$ vale $\partial\mathcal L_t/\partial z_{t,v}=p_{t,v}-\mathbf 1\{v=y_t\}$, cioè la probabilità assegnata meno uno per il token corretto. Da qui risale nell'ordine inverso del forward: attraversa la output head, la LayerNorm finale e i sei layer, dall'ultimo al primo. Ogni proiezione STERA che incontra riceve il gradiente della propria uscita, $\delta=\partial\mathcal L/\partial y$, e con i passi B1--B4 della \autoref{sec:backward-passi} produce i gradienti delle proprie coordinate, scale, guadagni e fattori $U$ e $V$, e il gradiente del proprio ingresso, che prosegue verso il layer precedente. La matrice condivisa $E$ riceve due contributi, che si sommano: quello della output head, $\sum_t(p_t-\mathbf 1_{y_t})\,h_t^\top$ sulle righe valide, e quello delle righe usate come ingresso, che arriva in fondo al percorso.
 

@@ -23,7 +23,7 @@ td = [RJ["totale_s_per_input"][o]["denso"] for o in inp]; ts = [RJ["totale_s_per
 med = RJ["variazione_decode_pct"]["mediana"]
 fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.5), gridspec_kw={"wspace": .45})
 a.bar(range(6), var, color=C["stera"], width=.6); a.axhline(med, color=C["ts33"], lw=1, ls="--")
-a.text(5.45, med, "mediana\n$" + it(med, 1).replace(",", "{,}") + "\\%$", va="center", ha="left", fontsize=8, color=C["ts33"])
+a.text(5.45, med, "mediana\n$" + it(med, 1).replace(",", "{,}") + "\\%$", va="center", ha="left", fontsize=8, color=C["ts33"], bbox=dict(facecolor="white", edgecolor="none", pad=1.2))
 a.set_xticks(range(6)); a.set_xticklabels([f"P{i+1}" for i in range(6)]); a.set_ylabel("Variazione tempo per token (%)")
 a.set_ylim(-40, 0); a.set_xlim(-.6, 6.6); a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: it(v)))
 a.set_title("(a) Decode, compatto rispetto a denso", fontsize=9.5); a.grid(axis="x", visible=False)

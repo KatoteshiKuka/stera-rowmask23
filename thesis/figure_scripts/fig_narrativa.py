@@ -11,7 +11,8 @@ for i, (k, lab, col) in enumerate(M):
     a.bar(i, m["pct"], color=col, width=.62)
     a.errorbar(i, m["pct"], yerr=[[m["pct"]-lo], [hi-m["pct"]]], color="#333", capsize=3, lw=.8)
     a.text(i, hi+1.5, f"{m['correct']}/300", ha="center", fontsize=8.5)
-a.set_xticks(range(3)); a.set_xticklabels([l for _, l, _ in M], fontsize=8.5)
+NAMES = ["TinyStories\n8M", "STERA\n30M", "TinyStories\n33M"]
+a.set_xticks(range(3)); a.set_xticklabels(NAMES, fontsize=8)
 a.set_ylabel("Racconti corretti (%)"); a.set_ylim(0, 62)
 a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: it(v)))
 a.set_title("(a) Giudizio cieco, 300 prompt", fontsize=9.5)
@@ -20,13 +21,11 @@ a.grid(axis="x", visible=False)
 for i, (k, lab, col) in enumerate(M):
     v = d["nll"][k]["nll"]
     b.bar(i, v, color=col, width=.62); b.text(i, v+.03, it(v, 3), ha="center", fontsize=8.5)
-b.set_xticks(range(3)); b.set_xticklabels([l for _, l, _ in M], fontsize=8.5)
+b.set_xticks(range(3)); b.set_xticklabels(NAMES, fontsize=8); b.set_yticks([0, .5, 1, 1.5])
 b.set_ylabel("NLL (nat per token)"); b.set_ylim(0, 1.75)
 b.yaxis.set_major_formatter(FuncFormatter(lambda v, _: it(v, 1)))
 b.set_title("(b) Racconti di riferimento", fontsize=9.5)
 b.grid(axis="x", visible=False)
-for ax in (a, b):
-    plt.setp(ax.get_xticklabels(), rotation=12)
 fig.savefig(R/"figure/risultati/narrativa_nll_3modelli.pdf")
 # figure 2: stacked S/P/N categories
 fig, ax = plt.subplots(figsize=(6.0, 1.9))

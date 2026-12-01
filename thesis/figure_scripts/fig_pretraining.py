@@ -22,7 +22,8 @@ a.plot([k(s) for s, _ in dv], [x for _, x in dv], "o-", color=C["ts33"], ms=2.6,
 a.set_ylim(1.0, 2.2); a.set_ylabel("nat per token")
 a.legend(frameon=False, loc="upper right")
 fin = dv[-1]
-a.annotate(f"{it(fin[1],3)}", (k(fin[0]), fin[1]), xytext=(-4, -14), textcoords="offset points", ha="right", fontsize=9, color=C["ts33"])
+a.annotate(f"{it(fin[1],3)}", (k(fin[0]), fin[1]), xytext=(0, 26), textcoords="offset points", ha="right", fontsize=9, color=C["ts33"],
+           bbox=dict(facecolor="white", edgecolor="none", pad=1.2, alpha=.9))
 b.plot([k(s) for s, _ in lr], [x*1e4 for _, x in lr], color=C["neutro"], lw=1)
 b.set_ylabel(r"Learning rate ($\times10^{-4}$)"); b.set_ylim(0, 7)
 b.set_xlabel("Aggiornamenti (migliaia)")

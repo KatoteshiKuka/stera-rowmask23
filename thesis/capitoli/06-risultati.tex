@@ -34,16 +34,18 @@ Il risultato conferma H1: STERA 30M ha appreso una distribuzione che generalizza
 
 La \autoref{fig:narrativa-3modelli} e la \autoref{tab:narrativa-3modelli} riportano l'esito del giudizio cieco sulle 900 continuazioni.
 
-\begin{figure}[htbp]
+Nel pannello (a) della \autoref{fig:narrativa-3modelli} ogni barra è la quota di racconti giudicati corretti e il segmento verticale è il suo intervallo di confidenza al 95\%. Si osserva che l'intervallo di STERA 30M è del tutto separato da quello di TinyStories-8M, mentre si sovrappone ampiamente a quello di TinyStories-33M: la differenza con il modello piccolo è netta, quella con il modello grande è compatibile con la variabilità del campione, come confermano i test appaiati della \autoref{sec:confronti-appaiati-rango8}. Il pannello (b) mostra la NLL sugli stessi 300 racconti, dove un valore più basso indica un modello che assegna più probabilità al testo di riferimento: STERA 30M ha il valore più basso dei tre.
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figure/risultati/narrativa_nll_3modelli.pdf}
 \caption{(a) Quota di racconti corretti nel giudizio cieco sui 300 prompt, con intervallo di Wilson al 95\%. (b) NLL sui 300 racconti di riferimento.}
 \label{fig:narrativa-3modelli}
 \end{figure}
 
-Nel pannello (a) della \autoref{fig:narrativa-3modelli} ogni barra è la quota di racconti giudicati corretti e il segmento verticale è il suo intervallo di confidenza al 95\%. Si osserva che l'intervallo di STERA 30M è del tutto separato da quello di TinyStories-8M, mentre si sovrappone ampiamente a quello di TinyStories-33M: la differenza con il modello piccolo è netta, quella con il modello grande è compatibile con la variabilità del campione, come confermano i test appaiati della \autoref{sec:confronti-appaiati-rango8}. Il pannello (b) mostra la NLL sugli stessi 300 racconti, dove un valore più basso indica un modello che assegna più probabilità al testo di riferimento: STERA 30M ha il valore più basso dei tre.
+I voti di grammatica sono alti e vicini per tutti i modelli; le differenze sono più marcate per coerenza e trama, le dimensioni che distinguono un racconto corretto da uno che contiene contraddizioni o eventi scollegati. La \autoref{fig:categorie-spn} mostra la distribuzione delle tre categorie: STERA 30M ha una quota di racconti gravemente incoerenti (N) simile a quella di TinyStories-33M, 16 contro 15, e meno della metà di quella di TinyStories-8M, 35.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -60,8 +62,6 @@ STERA 30M, low-rank 8 bit$^{*}$ & 124/300 (41,3\%) & [35,9; 47,0] & 7,88 & 5,41 
 \caption{Racconti corretti con intervallo di Wilson e voti medi (scala 1--10) assegnati dal giudice per grammatica, coerenza e trama. $^{*}$Variante di STERA 30M con i soli fattori $U$ e $V$ quantizzati a 8 bit (\autoref{sec:studio-basso-rango}), valutata in una sessione separata con lo stesso giudice e la stessa rubrica.}
 \label{tab:narrativa-3modelli}
 \end{table}
-
-La gerarchia è netta per la grammatica, che resta alta per tutti i modelli, ed è più marcata per coerenza e trama, le dimensioni che distinguono un racconto corretto da uno che contiene contraddizioni o eventi scollegati. La \autoref{fig:categorie-spn} mostra la distribuzione delle tre categorie: STERA 30M ha una quota di racconti gravemente incoerenti (N) simile a quella di TinyStories-33M, 16 contro 15, e meno della metà di quella di TinyStories-8M, 35.
 
 \begin{figure}[htbp]
 \centering
@@ -104,7 +104,7 @@ Le motivazioni del giudice permettono di descrivere gli errori tipici. I raccont
 \section{Contributo delle componenti delle proiezioni}
 \label{sec:risultati-componenti}
 
-Questa sezione riporta i risultati dello studio delle componenti descritto nella \autoref{sec:componenti-apprese}, con il metodo della \autoref{sec:metodo-componenti}. Tutte le prove modificano una sola componente del checkpoint finale di STERA 30M e lasciano invariato il resto.
+Questa sezione riporta i risultati dello studio delle componenti descritto nella \autoref{sec:componenti-apprese}, con il metodo della \autoref{sec:metodo-componenti}. Le prove modificano una componente del checkpoint finale di STERA 30M, o più componenti insieme dove indicato, e lasciano invariato il resto.
 
 \paragraph{Scale e guadagni.} La \autoref{tab:ablazioni-scale-guadagni}, subito sotto, riporta la NLL sui 300 racconti di prova. Riportare le scale a $1$ porta la NLL da $1{,}174$ a $4{,}42$; riportare i guadagni a $1$ la porta a $11{,}38$, oltre il valore di una distribuzione uniforme sul vocabolario ($10{,}82$). Scale e guadagni valgono insieme meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Rappresentati con 8 bit cambiano invece la NLL rispettivamente dello $0{,}02\%$ e dello $0{,}17\%$; la variazione dei guadagni è maggiore perché pochi valori molto grandi (\autoref{fig:guadagni-appresi}) riducono la risoluzione di una sola scala di quantizzazione per matrice.
 
