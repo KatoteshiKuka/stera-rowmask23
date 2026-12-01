@@ -291,10 +291,10 @@ s.addChart(pres.charts.BAR, [{ name: "MB", labels: ["TinyStories-8M", "STERA 30M
 
 // ---------- 14. timing, small models ----------
 s = nuova("Costi di esecuzione", "Tempi: più veloce della propria forma densa",
-  "Stesso modello, stessi pesi, due motori sul Mac M1: il motore che lavora sulle coordinate riduce del 34,8% il tempo per token rispetto a quello con le matrici dense, con token identici in tutte le 30 coppie, e il vantaggio resta costante da 32 a 384 token di ingresso. Eseguendo i tre modelli con lo stesso motore, STERA 30M è più veloce di TinyStories-33M e più lento di TinyStories-8M, che fa circa un quarto dei calcoli. Con il low-rank a 8 bit arriva a 242 token al secondo. Il TTFT resta più lento del denso; espandere le matrici solo durante il prefill dimezza il divario.");
+  "Stesso modello, stessi pesi, due motori sul Mac M1: il motore che lavora sulle coordinate riduce del 34,8% il tempo per token rispetto a quello con le matrici dense, con token identici in tutte le 30 coppie, e il vantaggio resta costante da 32 a 384 token di ingresso. Eseguendo i tre modelli con lo stesso motore, STERA 30M è più veloce di TinyStories-33M e più lento di TinyStories-8M, che ha meno valori da leggere a ogni token. Con il low-rank a 8 bit arriva a 242 token al secondo. Il TTFT resta più lento del denso; espandere le matrici solo durante il prefill riduce il divario di circa due terzi.");
 riquadro(s, M, 1.6, 4.6, 4.6);
 testo(s, "−34,8%", { x: M + 0.35, y: 1.9, w: 3.9, h: 0.8, fontSize: T, bold: true, color: C.accent1 });
-testo(s, "tempo per token rispetto allo stesso modello con matrici dense", { x: M + 0.35, y: 2.8, w: 3.9, h: 1.3 });
+testo(s, "tempo per token rispetto allo stesso modello con matrici dense, in FP32", { x: M + 0.35, y: 2.8, w: 3.9, h: 1.3 });
 testo(s, "Token identici in 30 coppie su 30. Mac M1, MLX/Metal, 256 token in ingresso", { x: M + 0.35, y: 4.6, w: 3.9, h: 1.2, fontSize: S, color: C.accent4 });
 barreModelli(s, [311.9, 201.0, 158.0], { x: 5.6, y: 1.5, w: 7.15, h: 4.3, showTitle: true, title: "Token generati al secondo, stesso motore MLX", titleFontFace: "+mn-lt",
   titleFontSize: S, titleColor: HEX.testo, dataLabelFormatCode: "0.0", valAxisMinVal: 0, valAxisMaxVal: 380 });
@@ -302,8 +302,8 @@ testo(s, "Con il low-rank a 8 bit: 242 token/s e richiesta completa in 0,47 s", 
 
 // ---------- 15. timing, large models ----------
 s = nuova("Costi di esecuzione", "Quando il modello non entra in memoria",
-  "Su modelli grandi il vantaggio diventa decisivo. Il prototipo F10, una versione più grande di STERA non addestrata e usata solo per misurare i costi, occupa 4 GB in forma compatta e resta in memoria: genera circa 12 token al secondo. La sua forma densa occuperebbe 17,3 GiB, più dei 16 GiB del Mac: andrebbe letta dal disco, 7,8 secondi per passaggio. Qwen3.5-9B, un modello reale da 16,7 GiB, eseguito leggendo i layer dal disco produce 0,15 token al secondo. Restare in memoria vale circa due ordini di grandezza.");
-const scala = 6.2 / 20, x0 = 3.55, righe = [["F10 compatto", 3.73, HEX.stera, "12,3 token/s", "in memoria"],
+  "Su modelli grandi il vantaggio diventa decisivo. Il prototipo F10, una versione più grande di STERA non addestrata e usata solo per misurare i costi, occupa 4 GB in forma compatta e resta in memoria: genera 12,6 token al secondo. La sua forma densa occuperebbe 17,3 GiB, più dei 16 GiB del Mac: andrebbe letta dal disco, 7,8 secondi per passaggio. Qwen3.5-9B, un modello reale da 16,7 GiB, eseguito leggendo i layer dal disco produce 0,15 token al secondo. Restare in memoria vale circa due ordini di grandezza.");
+const scala = 6.2 / 20, x0 = 3.55, righe = [["F10 compatto", 3.73, HEX.stera, "12,6 token/s", "in memoria"],
   ["Qwen3.5-9B (BF16)", 16.68, HEX.ts33, "0,15 token/s", "layer letti dal disco"], ["F10 forma densa", 17.32, HEX.grigio, "≤ 0,13 token/s", "7,8 s per leggere i pesi"]];
 testo(s, "Pesi (GiB)", { x: x0, y: 1.5, w: 3, h: 0.4, fontSize: S, color: C.accent4 });
 testo(s, "Generazione", { x: 10.25, y: 1.5, w: 2.5, h: 0.4, fontSize: S, color: C.accent4 });

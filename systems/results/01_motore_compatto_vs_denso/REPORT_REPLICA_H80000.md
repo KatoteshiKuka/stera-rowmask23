@@ -22,4 +22,4 @@ Il decode compatto richiede meno tempo in tutte le coppie. La mediana delle vari
 
 Nella precedente prova con decoder ibrido, a cache iniziale condivisa, alternare blocchi interni, MLP e proiezione di uscita tra i due percorsi ha permesso di attribuire la differenza agli operatori. La mediana appaiata del passaggio da tutto Dense a tutto compatto era 2,75 ms per passo. Il rapporto di quella campagna usa un prefill comune. [Attribuzione per operatore](REPORT_ATTRIBUZIONE_3MS.md) · [Campagna precedente](REPORT_H80000_MOTORI_OTTIMIZZATI.md).
 
-[Condizioni prima dell'avvio](../../runs/replica_h80000_condizioni.txt) · [12 log della replica e riepilogo](../../runs/confronto.O9WJK4/) · [Launcher](../../benchmark/confronto_appaiato.sh).
+Condizioni prima dell'avvio · 12 log della replica e riepilogo · Launcher.

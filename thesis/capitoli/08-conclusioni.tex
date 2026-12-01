@@ -2,6 +2,8 @@ Questa tesi ha proposto e valutato STERA, una parametrizzazione strutturata dei 
 
 \section{Esito delle ipotesi}
 
+La \autoref{tab:esito-ipotesi} riassume l'esito delle quattro ipotesi.
+
 \begin{table}[htbp]
 \centering
 \small
@@ -36,7 +38,7 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 
 \paragraph{Struttura e quantizzazione si sommano.} Quantizzare a 8 bit il termine low-rank cambia la NLL dello $0{,}007\%$ senza ridurre in modo significativo la quota di racconti corretti, porta i pesi a 86,1~MB ($-74\%$ rispetto alla forma densa) e rende il decode più rapido del $17{,}8\%$. Scale, guadagni e low-rank insieme a 8 bit cambiano la NLL dello $0{,}2\%$.
 
-\paragraph{Esecuzione.} Sullo stesso modello il motore compatto riduce il tempo per token in decode, e con lo stesso motore STERA 30M genera più rapidamente di TinyStories-33M. Il motore denso resta più rapido nell'elaborazione del prompt; l'espansione al bisogno delle matrici nel prefill dimezza il divario. A scala maggiore, un modello fittizio delle dimensioni di Qwen3.5-9B costruito con STERA resta in memoria su un dispositivo da 16~GiB con contesti fino a \num{64000} token, mentre la sua forma densa e Qwen3.5-9B superano la memoria già con i soli pesi.
+\paragraph{Esecuzione.} Sullo stesso modello il motore compatto riduce il tempo per token in decode, e con lo stesso motore STERA 30M genera più rapidamente di TinyStories-33M. Il motore denso resta più rapido nell'elaborazione del prompt; l'espansione al bisogno delle matrici nel prefill riduce il divario di circa due terzi a 256 token. A scala maggiore, un modello fittizio delle dimensioni di Qwen3.5-9B costruito con STERA resta in memoria su un dispositivo da 16~GiB con contesti fino a \num{64000} token, mentre la sua forma densa e Qwen3.5-9B superano la memoria già con i soli pesi.
 
 \section{Limiti}
 
@@ -44,9 +46,9 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 
 \paragraph{Modelli di riferimento.} I checkpoint TinyStories sono modelli pubblici con architettura, budget di training e dati non identici a quelli di STERA 30M. Il confronto descrive le prestazioni dei modelli esistenti e non isola l'effetto della sola parametrizzazione.
 
-\paragraph{Calcolo e memoria.} Il vantaggio di STERA riguarda i byte da memorizzare e trasferire, non il numero di operazioni: durante il training e nel motore denso, STERA 30M calcola come un modello con \num{82721280} valori.
+\paragraph{Calcolo e memoria.} Il vantaggio di STERA riguarda soprattutto i byte da memorizzare e trasferire. La riduzione delle operazioni si ha solo con il prodotto diretto sulle coordinate: durante il training e nel motore denso, STERA 30M calcola come un modello con \num{82721280} valori.
 
-\paragraph{Valutazione automatica.} La qualità dei racconti è stata giudicata da un singolo modello linguistico, in modo cieco e con una rubrica fissata in anticipo.
+\paragraph{Valutazione automatica.} La qualità dei racconti è stata giudicata da un singolo modello linguistico, in modo cieco e con la stessa rubrica per tutti i testi.
 
 \paragraph{Misure di sistema.} Le misure di esecuzione sono state effettuate su un solo dispositivo, un Mac con chip M1 e 16~GiB di memoria unificata, con contesti fino a 484 posizioni per STERA 30M, entro le 512 usate in training. Le misure a contesto lungo riguardano solo il modello fittizio F10, che non è addestrato, con la KV cache riempita direttamente: descrivono memoria e tempo per token, non la qualità né il TTFT a contesto lungo.
 

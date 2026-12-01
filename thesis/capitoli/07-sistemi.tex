@@ -1,3 +1,4 @@
+\chaptermark{Memoria e tempi di esecuzione}%
 Questo capitolo verifica le ipotesi H2 e H3 e studia il comportamento di STERA quando i pesi si avvicinano al limite della memoria disponibile. I kernel che operano sulle coordinate sono descritti nel \autoref{cap:capitoli/04d-motore}. Descriviamo prima l'impostazione dei benchmark, poi la banda di lettura del disco, il peso dei modelli, il confronto fra i due motori dello stesso STERA 30M, l'inferenza dei tre modelli del confronto linguistico e infine l'esecuzione con pesi che superano la memoria. Per leggere i risultati distinguiamo il time to first token (TTFT), che include l'elaborazione del prompt, il decode, cioè la produzione dei token successivi, e il tempo totale della richiesta.
 
 \section{Impostazione dei benchmark sul modello addestrato}
@@ -16,7 +17,7 @@ Questo capitolo verifica le ipotesi H2 e H3 e studia il comportamento di STERA q
 \section{Misura verificata dell'I/O su SSD}
 \label{sec:ssd-io-verificato}
 
-Per discutere l'esecuzione fuori RAM occorre conoscere la banda di lettura effettiva del disco, misurata in modo che i byte provengano davvero dal supporto fisico e non dalla cache del sistema operativo. La misura usa un file temporaneo fisicamente allocato di 256~MiB, riempito con dati pseudocasuali e sincronizzato, letto in sequenza con \texttt{F\_NOCACHE}, buffer e offset allineati. I volumi equivalenti al payload compatto F10 e al payload denso sono stati riletti più volte, con richieste fino a 1~MiB e ordine alternato delle prove. Il contatore aggregato del dispositivo ha registrato oltre il 99\% del payload atteso: i dati sono quindi stati letti effettivamente dal supporto.
+Per discutere l'esecuzione fuori RAM occorre conoscere la banda di lettura effettiva del disco, misurata in modo che i byte provengano davvero dal supporto fisico e non dalla cache del sistema operativo. La misura usa un file temporaneo fisicamente allocato di 256~MiB, riempito con dati pseudocasuali e sincronizzato, letto in sequenza con \texttt{F\_NOCACHE}, buffer e offset allineati. I volumi equivalenti al payload compatto F10 e al payload denso sono stati riletti più volte, con richieste fino a 1~MiB e ordine alternato delle prove. Il contatore aggregato del dispositivo ha registrato oltre il 99\% del payload atteso: i dati sono quindi stati letti effettivamente dal supporto. La \autoref{tab:ssd-io-validato} riporta i risultati.
 
 \begin{table}[htbp]
 \centering
@@ -74,7 +75,7 @@ La \autoref{fig:byte-pesi} ordina le rappresentazioni dalla più grande alla pi�
 
 Il $63{,}32\%$ rispetto alla propria espansione densa è il risultato della \autoref{prop:risparmio-modello}: i blocchi RowMask23 garantiscono l'$80{,}61\%$ sulla parte strutturata e il termine low-rank di rango 96 ne consuma la parte restante. Il $55{,}71\%$ rispetto a TinyStories-33M confronta invece due modelli diversi e va letto insieme alla qualità dei racconti (\autoref{sec:risultati-stera30m-tinystories}): STERA 30M occupa meno della metà dei byte con una quota di racconti corretti non significativamente diversa.
 
-Quantizzando a 8 bit i soli fattori $U$ e $V$, il termine low-rank passa da $51{,}5$ a $16{,}2$~MB e il modello da $121{,}385$ a $86{,}097$~MB, il $73{,}98\%$ in meno della propria espansione densa. La matrice densa equivalente cambia dello $0{,}48\%$ in norma e la NLL del $+0{,}007\%$ (\autoref{sec:studio-basso-rango}). Il modello valutato nei confronti di qualità e nei benchmark principali è il compatto FP32; la variante a 8 bit è misurata a parte nella \autoref{sec:rango8-tempi}.
+Quantizzando a 8 bit i soli fattori $U$ e $V$, il termine low-rank passa da $51{,}5$ a $16{,}2$~MB e il modello da $121{,}385$ a $86{,}097$~MB, il $73{,}98\%$ in meno della propria espansione densa. La matrice densa equivalente cambia dello $0{,}32\%$ in norma e la NLL del $+0{,}007\%$ (\autoref{sec:studio-basso-rango}). Il modello valutato nei confronti di qualità e nei benchmark principali è il compatto FP32; la variante a 8 bit è misurata a parte nella \autoref{sec:rango8-tempi}.
 
 \section{Memoria durante il training}
 
@@ -83,7 +84,7 @@ Durante il training di STERA 30M le matrici vengono espanse temporaneamente per 
 \section{Confronto dei due motori dello stesso STERA 30M}
 \label{sec:replica-stera-dense}
 
-I due motori MLX/Metal eseguono gli stessi pesi, quelli del checkpoint finale di STERA 30M, sullo stesso Mac, a pesi residenti e precisione FP32. Il percorso compatto usa le coordinate RowMask23. Il percorso denso carica l'espansione equivalente. Entrambi usano prefill a blocchi, SDPA in decode, batch 1 e KV cache di capacità 512. I sei input contano 256 token ciascuno e l'ordine dei motori viene alternato. La misura è ripetuta in cinque campagne, ciascuna avviata solo quando la media di carico del sistema a un minuto era scesa sotto 1,5, per un totale di 30 coppie di richieste a caldo. In ogni coppia coincidono tutti i 101 ID greedy sia alla prima richiesta sia a caldo, e gli ID sono gli stessi in tutte le campagne.
+I due motori MLX/Metal eseguono gli stessi pesi, quelli del checkpoint finale di STERA 30M, sullo stesso Mac, a pesi residenti e precisione FP32. Il percorso compatto usa le coordinate RowMask23. Il percorso denso carica l'espansione equivalente. Entrambi usano prefill a blocchi, SDPA in decode, batch 1 e KV cache di capacità 512. I sei input contano 256 token ciascuno e l'ordine dei motori viene alternato. La misura è ripetuta in cinque campagne, ciascuna avviata solo quando il \emph{load average} del sistema a un minuto era sceso sotto 1,5, per un totale di 30 coppie di richieste a caldo. In ogni coppia coincidono tutti i 101 ID greedy sia alla prima richiesta sia a caldo, e gli ID sono gli stessi in tutte le campagne. La \autoref{tab:replica-stera-dense} riporta le mediane.
 
 \begin{table}[htbp]
 \centering
@@ -137,7 +138,7 @@ TinyStories-33M & 274,056 & 31,7 & 90,6 & 1,136 & \num{1493} \\
 \label{tab:tre-checkpoint-ram}
 \end{table}
 
-Con lo stesso motore, STERA 30M genera più rapidamente di TinyStories-33M, pur avendo sei layer contro quattro e la stessa dimensione, e più lentamente di TinyStories-8M, che esegue circa un quarto delle operazioni per token. Completa la richiesta prima del 33M e della propria forma densa ed è il modello con il picco di memoria più basso. Con il motore standard, i due TinyStories sono più lenti di un fattore fra 1,7 e 2: la differenza fra le due righe dello stesso modello misura il peso del framework, non del modello.
+Con lo stesso motore, STERA 30M genera più rapidamente di TinyStories-33M, pur avendo sei layer contro quattro e la stessa dimensione, e più lentamente di TinyStories-8M, che ha meno valori da leggere a ogni token. Completa la richiesta prima del 33M e della propria forma densa ed è il modello con il picco di memoria più basso. Con il motore standard, i due TinyStories sono più lenti di un fattore fra 1,7 e 2,1: la differenza fra le due righe dello stesso modello misura il peso del framework, non del modello.
 
 \paragraph{Budget di training.} STERA 30M è addestrato su \num{1529514422} token target, escluso il padding. L'autore di TinyStories-33M \href{https://huggingface.co/roneneldan/TinyStories-33M/discussions/8}{dichiara circa 20 epoche}. Sedici campioni del file ufficiale, tokenizzati con il BPE pubblico, danno una stima di circa 475 milioni di token per passaggio e circa 9,5 miliardi su 20 passaggi. È un ordine di grandezza basato sul tokenizer disponibile; per TinyStories-8M il totale non è documentato. I riferimenti hanno quindi visto un numero di token sensibilmente maggiore di STERA 30M.
 
@@ -153,16 +154,17 @@ Le misure precedenti usano 256 token in ingresso. Per verificare se il risultato
 \label{fig:contesto-prefill}
 \end{figure}
 
-Nella \autoref{fig:contesto-prefill} l'asse orizzontale è il numero di token in ingresso. Il pannello (b) mostra la velocità di generazione: le linee sono quasi orizzontali, cioè il decode non dipende dalla lunghezza dell'ingresso in questo intervallo, e l'ordine dei modelli non cambia mai. TinyStories-8M è il più rapido, seguito da STERA con low-rank a 8 bit, da STERA compatto, da TinyStories-33M e infine dalla forma densa di STERA: per STERA 30M resta fra 191 e 198 token/s e la riduzione del tempo per token rispetto alla forma densa resta fra il $35{,}4\%$ e il $36{,}3\%$. Fino a 484 posizioni il costo dell'attention è piccolo rispetto alla lettura dei pesi, che è la grandezza su cui agisce il formato compatto. Il pannello (a) mostra invece il TTFT, che cresce con la lunghezza dell'ingresso per tutti i modelli. La linea continua di STERA con il prefill compatto è la più ripida: a 384 token impiega $94$~ms contro i $42$~ms della forma densa. La linea tratteggiata, STERA con l'espansione al volo descritta nella \autoref{sec:prefill-misure}, ha una pendenza molto minore e a 384 token scende a $55$~ms.
+Nella \autoref{fig:contesto-prefill} l'asse orizzontale è il numero di token in ingresso. Il pannello (b) mostra la velocità di generazione: le linee sono quasi orizzontali, cioè il decode non dipende dalla lunghezza dell'ingresso in questo intervallo, e l'ordine dei modelli non cambia mai. TinyStories-8M è il più rapido, seguito da STERA con low-rank a 8 bit, da STERA compatto, da TinyStories-33M e infine dalla forma densa di STERA: per STERA 30M resta fra 198 e 200 token/s e la riduzione del tempo per token rispetto alla forma densa resta fra il $35{,}4\%$ e il $36{,}3\%$. Fino a 484 posizioni il costo dell'attention è piccolo rispetto alla lettura dei pesi, che è la grandezza su cui agisce il formato compatto. Il pannello (a) mostra invece il TTFT, che cresce con la lunghezza dell'ingresso per tutti i modelli. La linea continua di STERA con il prefill compatto è la più ripida: a 384 token impiega $94$~ms contro i $42$~ms della forma densa. La linea tratteggiata, STERA con l'espansione al volo descritta nella \autoref{sec:prefill-misure}, ha una pendenza molto minore e a 384 token scende a $55$~ms.
 
 \section{Elaborazione del prefisso}
 \label{sec:prefill-misure}
 
-Nel prefill tutti i token dell'ingresso usano gli stessi pesi e il costo è dominato dal calcolo. Su 256 token, le sole proiezioni richiedono 56~ms con il prodotto diretto sulle coordinate e 19~ms con il prodotto matrice per matrice denso: il kernel compatto, pensato per pochi token alla volta, rilegge coordinate e correzioni per ogni gruppo di token e non sfrutta le unità di calcolo matriciale. Due interventi riducono la differenza:
+Nel prefill tutti i token dell'ingresso usano gli stessi pesi e il costo è dominato dal calcolo. Su 256 token, le sole proiezioni richiedono circa 56~ms con il prodotto diretto sulle coordinate e 18~ms con il prodotto matrice per matrice denso: il kernel compatto, pensato per pochi token alla volta, rilegge coordinate e correzioni per ogni gruppo di token e non sfrutta le unità di calcolo matriciale. Due interventi riducono la differenza:
 \begin{itemize}
 \item \textbf{dimensione del blocco di token}: con blocchi di 64 token invece di 16, il TTFT su 256 token scende da circa 101 a 66~ms, con gli stessi token generati;
 \item \textbf{espansione al bisogno}: per ogni layer si ricostruisce con un kernel dedicato la parte strutturata delle sei proiezioni, esattamente uguale bit per bit a quella del training, si eseguono i prodotti densi su tutti i token e si rilasciano le matrici prima del layer successivo; il termine low-rank resta fattorizzato. Il decode resta sul prodotto diretto.
 \end{itemize}
+La \autoref{tab:prefill-strategie} confronta le strategie.
 
 \begin{table}[htbp]
 \centering
@@ -182,7 +184,7 @@ Nel prefill tutti i token dell'ingresso usano gli stessi pesi e il costo è domi
 \label{tab:prefill-strategie}
 \end{table}
 
-L'espansione al bisogno riduce il TTFT di circa il $40\%$ per gli ingressi da 256 token in su, con gli stessi token generati e senza aumentare il picco di memoria, perché le matrici espanse di un layer occupano circa 54~MB e vengono rilasciate subito. Per ingressi molto brevi il costo fisso dell'espansione non è compensato e conviene il prodotto diretto: la soglia fra le due strategie è intorno ai 64 token. Il motore denso resta più rapido nel TTFT, ma il divario si dimezza.
+L'espansione al bisogno riduce il TTFT di circa il $40\%$ per gli ingressi da 256 token in su, con gli stessi token generati e senza aumentare il picco di memoria, perché le matrici espanse di un layer occupano circa 28~MB e vengono rilasciate subito. Per ingressi molto brevi il costo fisso dell'espansione non è compensato e conviene il prodotto diretto: la soglia fra le due strategie è intorno ai 64 token. Il motore denso resta più rapido nel TTFT, ma il divario si riduce di circa due terzi a 256 token e di circa tre quarti a 384.
 
 \section{Low-rank a 8 bit}
 \label{sec:rango8-tempi}
@@ -196,9 +198,9 @@ Combinando espansione al bisogno nel prefill e low-rank a 8 bit, STERA 30M compl
 
 Le misure precedenti riguardano un modello piccolo, che entra comodamente in memoria. Per vedere che cosa cambia quando i pesi si avvicinano al limite del dispositivo confrontiamo due modelli di taglia simile: Qwen3.5-9B, un modello pubblico addestrato, e STERA F10, un modello fittizio costruito con la parametrizzazione STERA.
 
-\paragraph{Che cosa è F10.} F10 è STERA 30M allargato dieci volte: hidden size \num{7680}, 160 head, feed-forward \num{30720}, sei layer e lo stesso vocabolario, per \num{898109280} coordinate e \num{4633067520} valori nella forma densa equivalente. È generato da uno script deterministico a partire dal checkpoint finale di STERA 30M: ogni blocco nuovo copia le coordinate di un blocco addestrato, divise per dieci e leggermente perturbate, così che ogni blocco abbia coordinate proprie. Il file si rigenera con lo script ed è identificato dalla sua impronta. \textbf{F10 non è addestrato}: serve solo come termine di confronto delle risorse necessarie all'esecuzione, e le sue generazioni non hanno valore linguistico. È eseguito con il motore compatto del \autoref{cap:capitoli/04d-motore}.
+\paragraph{Che cosa è F10.} F10 è STERA 30M allargato dieci volte: hidden size \num{7680}, 160 head, feed-forward \num{30720}, sei layer e lo stesso vocabolario, per \num{898109280} coordinate e \num{4633067520} valori delle proiezioni nella forma densa equivalente. È generato da uno script deterministico a partire dal checkpoint finale di STERA 30M: ogni blocco nuovo copia le coordinate di un blocco addestrato, divise per dieci e leggermente perturbate, così che ogni blocco abbia coordinate proprie. Il file si rigenera con lo script ed è identificato dalla sua impronta. \textbf{F10 non è addestrato}: serve solo come termine di confronto delle risorse necessarie all'esecuzione, e le sue generazioni non hanno valore linguistico. È eseguito con il motore compatto del \autoref{cap:capitoli/04d-motore}.
 
-\paragraph{Soglia di memoria.} I pesi compatti di F10 occupano \num{4002707952} byte, cioè 3,73~GiB. La sua forma densa occuperebbe 17,32~GiB, più dei 16~GiB del dispositivo, e Qwen3.5-9B in BF16 ne occupa 16,68 (\autoref{fig:soglia-ram-f10}).
+\paragraph{Soglia di memoria.} I pesi compatti di F10 occupano \num{4002707952} byte, cioè 3,73~GiB. La sua forma densa, compresi posizioni, LayerNorm e bias, occuperebbe 17,32~GiB, più dei 16~GiB del dispositivo, e Qwen3.5-9B in BF16 ne occupa 16,68 (\autoref{fig:soglia-ram-f10}).
 
 \begin{figure}[H]
 \centering
@@ -209,7 +211,7 @@ Le misure precedenti riguardano un modello piccolo, che entra comodamente in mem
 
 Nel pannello (a) della \autoref{fig:soglia-ram-f10} la linea tratteggiata verticale è la memoria del dispositivo. Si osserva che la forma compatta di F10 sta ampiamente sotto la soglia, mentre la sua espansione densa e Qwen3.5-9B la superano: per eseguirli i pesi andrebbero letti dal disco. Il pannello (b) mostra il costo di quella lettura: rileggere dall'SSD il volume denso richiede 7,82~s, contro 1,69~s per il volume compatto.
 
-\paragraph{Decode al variare del contesto.} La \autoref{tab:f10-contesto}, subito sotto, riporta il decode di F10 con i pesi residenti al variare della lunghezza del contesto, cioè del numero di posizioni presenti nella KV cache. È lo scenario di una conversazione o di un agente il cui contesto si è accumulato fino a quella lunghezza. Fino a \num{16000} token la cache è in FP32; a \num{32000} token è misurata sia in FP32 sia in FP16, e a \num{64000} token solo in FP16, l'unica precisione con cui entra in memoria.
+\paragraph{Decode al variare del contesto.} La \autoref{tab:f10-contesto}, subito sotto, riporta il decode di F10 con i pesi residenti al variare della lunghezza del contesto, cioè del numero di posizioni presenti nella KV cache. È lo scenario di una conversazione o di un agente il cui contesto si è accumulato fino a quella lunghezza. Fino a \num{16000} token la cache è in FP32; a \num{32000} token è misurata sia in FP32 sia in FP16, e a \num{64000} token solo in FP16, perché in FP32 pesi e cache occuperebbero circa 15~GiB, quasi tutta la memoria del dispositivo. Come in STERA 30M, tre layer su sei hanno attention locale e conservano nella cache solo le ultime 256 posizioni.
 
 \begin{table}[H]
 \centering
@@ -232,11 +234,11 @@ Contesto (token) & KV cache & Decode (token/s) & Tempo per token (ms) & Memoria 
 \label{tab:f10-contesto}
 \end{table}
 
-Come mostra la \autoref{tab:f10-contesto}, fino a \num{2000} token il tempo per token resta intorno agli 80~ms, perché è dominato dalla lettura dei pesi. Oltre, cresce con il contesto, perché a ogni token l'attention deve leggere tutte le posizioni della cache: a \num{32000} token il decode scende a circa 5 token/s e a \num{64000} a circa 4. La memoria cresce nello stesso modo, da 4,0 a 9,6~GiB, e resta sempre dentro i 16~GiB del dispositivo. La cache in FP16 dimezza lo spazio della cache e rende il decode più rapido, perché ci sono meno byte da leggere.
+Come mostra la \autoref{tab:f10-contesto}, fino a \num{2000} token il tempo per token resta intorno agli 80~ms, perché è dominato dalla lettura dei pesi. Oltre, cresce con il contesto, perché a ogni token i tre layer con attention sull'intero prefisso leggono tutte le posizioni della cache: a \num{32000} token il decode scende a circa 5 token/s e a \num{64000} a circa 4. La memoria cresce nello stesso modo, da 4,0 a 9,6~GiB, e resta sempre dentro i 16~GiB del dispositivo. La cache in FP16 dimezza lo spazio della cache e rende il decode più rapido, perché ci sono meno byte da leggere.
 
 \paragraph{Limiti della misura e sua affidabilità.} La misura ha due limiti. La KV cache è riempita direttamente con valori di prova, invece che dall'elaborazione di un prompt reale, quindi il TTFT a contesto lungo non è misurato. F10 non è addestrato, quindi la misura non dice nulla sulla qualità a contesto lungo. La misura resta affidabile per ciò che descrive, cioè memoria e tempo per token: le operazioni di un passo di decode dipendono dal numero di posizioni nella cache e non dai valori che contiene, e una prova di controllo in cui il modello riempie la cache generando \num{8000} token ha dato un tempo per token di 120~ms, dentro l'intervallo osservato nelle tre esecuzioni, fra 107 e 121~ms. Tutte le misure sono eseguite sulla GPU del dispositivo reale, con il modello letto dal file generato.
 
-\paragraph{Qwen3.5-9B con i layer letti dal disco.} Per verificare una strategia reale di esecuzione oltre la memoria è stato eseguito il decoder di Qwen3.5-9B, con pesi BF16, runtime SWLP su PyTorch/MPS, batch 1 e lettura dei layer dall'SSD. Embedding e output head restano in memoria, mentre i blocchi attraversano una finestra di caricamento e prefetch. Il modello è addestrato, ma qui interessa solo il suo costo di esecuzione su memoria limitata: non è un riferimento per la qualità narrativa di STERA 30M.
+\paragraph{Qwen3.5-9B con i layer letti dal disco.} Per verificare una strategia reale di esecuzione oltre la memoria è stato eseguito il decoder di Qwen3.5-9B, con pesi BF16, runtime SWLP su PyTorch/MPS, batch 1 e lettura dei layer dall'SSD. Embedding e output head restano in memoria, mentre i blocchi attraversano una finestra di caricamento e prefetch. Il modello è addestrato, ma qui interessa solo il suo costo di esecuzione su memoria limitata: non è un riferimento per la qualità narrativa di STERA 30M. La \autoref{tab:qwen-swlp} riporta le misure.
 
 \begin{table}[H]
 \centering
@@ -268,7 +270,7 @@ Pesi & 3,73~GiB in FP32 & 16,68~GiB in BF16 \\
 Dove stanno i pesi & tutti in memoria & layer letti dal disco \\
 Modello addestrato & no & sì \\
 Decode, contesto breve (token/s) & 12,6 & 0,153 \\
-Tempo per token, contesto breve & 0,079~s & 6,5~s \\
+Tempo per token, contesto breve & 0,079~s & 6,6~s \\
 Decode, contesto più lungo (token/s) & 9,1 (a \num{8000}) & 0,147 (a \num{4096}) \\
 \bottomrule
 \end{tabular}
@@ -276,8 +278,8 @@ Decode, contesto più lungo (token/s) & 9,1 (a \num{8000}) & 0,147 (a \num{4096}
 \label{tab:f10-qwen}
 \end{table}
 
-F10 genera circa un token ogni 80~ms perché tutti i suoi pesi stanno in memoria; Qwen3.5-9B, che non ci sta, impiega circa 6,5~s per token perché a ogni token rilegge i layer dal disco. La stessa sorte toccherebbe all'espansione densa di F10: la sola lettura dei suoi 18,6~GB dall'SSD richiede 7,82~s, cioè circa 0,13 token/s se il volume andasse riletto a ogni token. Il risultato non è un confronto di velocità fra modelli, ma la conferma della motivazione della tesi: con la parametrizzazione STERA un modello di questa taglia resta in memoria, dove la sua forma densa non ci starebbe.
+F10 genera circa un token ogni 80~ms perché tutti i suoi pesi stanno in memoria; Qwen3.5-9B, che non ci sta, impiega circa 6,6~s per token perché a ogni token rilegge i layer dal disco. La stessa sorte toccherebbe all'espansione densa di F10: la sola lettura dei suoi 18,6~GB dall'SSD richiede 7,82~s, cioè circa 0,13 token/s se il volume andasse riletto a ogni token. Il risultato non è un confronto di velocità fra modelli, ma la conferma della motivazione della tesi: con la parametrizzazione STERA un modello di questa taglia resta in memoria, dove la sua forma densa non ci starebbe.
 
 \section{Sintesi}
 
-Sullo stesso STERA 30M, il motore che applica le proiezioni direttamente alle coordinate riduce del $34{,}8\%$ il tempo mediano per token in decode rispetto al motore con matrici dense equivalenti, producendo gli stessi token, e il vantaggio resta costante fra 32 e 384 token in ingresso. Il motore denso resta più rapido nel TTFT; l'espansione al bisogno delle matrici nel prefill dimezza il divario. Con lo stesso motore, STERA 30M genera più rapidamente di TinyStories-33M e con il picco di memoria più basso dei modelli misurati. I pesi compatti occupano 121,385~MB in FP32, il $63{,}32\%$ in meno della propria espansione densa; quantizzando a 8 bit il termine low-rank scendono a 86,097~MB ($-73{,}98\%$) e il decode diventa più rapido del $17{,}8\%$. A scala maggiore, il modello fittizio STERA F10, di taglia simile a Qwen3.5-9B, resta interamente in memoria su un dispositivo da 16~GiB con contesti fino a \num{64000} token misurati, a circa 12~token/s con contesto breve e 4~token/s a \num{64000} token; la sua forma densa e Qwen3.5-9B superano la memoria già con i soli pesi, e Qwen3.5-9B, che legge i layer dal disco, genera circa 0,15~token/s.
+Sullo stesso STERA 30M, il motore che applica le proiezioni direttamente alle coordinate riduce del $34{,}8\%$ il tempo mediano per token in decode rispetto al motore con matrici dense equivalenti, producendo gli stessi token, e il vantaggio resta costante fra 32 e 384 token in ingresso. Il motore denso resta più rapido nel TTFT; l'espansione al bisogno delle matrici nel prefill riduce il divario di circa due terzi a 256 token. Con lo stesso motore, STERA 30M genera più rapidamente di TinyStories-33M e con il picco di memoria più basso dei modelli misurati. I pesi compatti occupano 121,385~MB in FP32, il $63{,}32\%$ in meno della propria espansione densa; quantizzando a 8 bit il termine low-rank scendono a 86,097~MB ($-73{,}98\%$) e il decode diventa più rapido del $17{,}8\%$. A scala maggiore, il modello fittizio STERA F10, di taglia simile a Qwen3.5-9B, resta interamente in memoria su un dispositivo da 16~GiB con contesti fino a \num{64000} token misurati, a 12,6~token/s con contesto breve e 3,9~token/s a \num{64000} token; la sua forma densa e Qwen3.5-9B superano la memoria già con i soli pesi, e Qwen3.5-9B, che legge i layer dal disco, genera circa 0,15~token/s.

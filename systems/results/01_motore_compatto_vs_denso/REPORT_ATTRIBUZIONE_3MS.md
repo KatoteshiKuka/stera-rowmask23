@@ -37,7 +37,7 @@ L'attribuzione, per ciascuna ripetizione, calcola il guadagno marginale di ogni 
 | attention | 9,373 |
 | attention+ffn+vocab | 6,467 |
 
-[Script del decoder controllato](../../benchmark/attribuzione.py) · [96 misure grezze](attribuzione_grezzi.jsonl) · [Calcolo dell’attribuzione](../../benchmark/analizza_attribuzione.py) · [Contributi e dati appaiati](attribuzione_effetti.json)
+Script del decoder controllato · [96 misure grezze](attribuzione_grezzi.jsonl) · Calcolo dell’attribuzione · [Contributi e dati appaiati](attribuzione_effetti.json)
 
 ## Controllo aggiuntivo della testa sul vocabolario
 
@@ -45,4 +45,4 @@ Tenendo FFN e proiezioni di attenzione in versione STERA, abbiamo eseguito quatt
 
 Il kernel compatto riordina i residui per permettere letture contigue tra thread contigui, divide la riduzione sulle colonne tra più gruppi GPU e calcola il contributo strutturato con WHT. La correzione di rango 96 si valuta come due prodotti più piccoli. Queste operazioni fanno parte dell'intervento misurato. Il dato di 154,53 contro 50,99 MB rappresenta la quantità di pesi per le due implementazioni della stessa testa e offre un meccanismo compatibile con il guadagno osservato.
 
-[Script del controllo](../../benchmark/isola_head.py) · [Dati](head_grezzi.jsonl) · [Riepilogo](head_riepilogo.json)
+Script del controllo · [Dati](head_grezzi.jsonl) · [Riepilogo](head_riepilogo.json)

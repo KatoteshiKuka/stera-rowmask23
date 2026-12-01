@@ -17,4 +17,4 @@ I valori sono mediane. Sul decode a caldo, la mediana dei rapporti appaiati STER
 
 Questo esperimento quantifica il costo dell'implementazione sullo stesso modello durante la generazione completa. Il confronto pubblico con TinyStories resta una misura distinta fra modelli e runtime completi.
 
-[Misure grezze appaiate](misure_appaiate.jsonl) · [Risultati della taratura](taratura_completa.json) · [Riepilogo](riepilogo_appaiato.json) · [Script di misura](../../benchmark/misura_dense_stera.py) · [Prefill Dense](../../motori/prefill_dense.py)
+[Misure grezze appaiate](misure_appaiate.jsonl) · [Risultati della taratura](taratura_completa.json) · [Riepilogo](riepilogo_appaiato.json) · Script di misura · Prefill Dense

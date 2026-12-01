@@ -55,7 +55,7 @@ dove si è posto $s=i\oplus j$, usando che $j\mapsto i\oplus j$ è una biiezione
 La formula \eqref{eq:wht-conv} è l'analogo, per lo XOR, del teorema di convoluzione di Fourier: il prodotto con la parte XOR si riduce a due trasformate e a $128$ moltiplicazioni, e il vettore $Hb$ dipende solo dai pesi, quindi si calcola una volta per tutte.
 
 \subsection{Costo del prodotto completo}
- Il prodotto con un blocco richiede una trasformata di $x$ ($896$ addizioni), il prodotto con $Hb$ ($128$ moltiplicazioni), la trasformata inversa ($896$ addizioni; la divisione per $N$ si assorbe nei pesi), la diagonale ($128$ moltiplicazioni e addizioni) e le correzioni (\num{2921} moltiplicazioni e addizioni). In totale circa \num{3200} moltiplicazioni e \num{5000} addizioni, contro \num{16384} moltiplicazioni e altrettante addizioni del prodotto denso: le operazioni scendono di circa tre volte. I dati da leggere scendono invece di $5{,}16$ volte, \num{3176} coordinate invece di \num{16384} pesi, ed è questa la grandezza che conta nella generazione token per token (\autoref{sec:memory-bound}).
+ Il prodotto con un blocco richiede una trasformata di $x$ ($896$ addizioni), il prodotto con $Hb$ ($128$ moltiplicazioni), la trasformata inversa ($896$ addizioni; la divisione per $N$ si assorbe nei pesi), la diagonale ($128$ moltiplicazioni e addizioni) e le correzioni (\num{2921} moltiplicazioni e addizioni). In totale circa \num{3200} moltiplicazioni e \num{5000} addizioni, contro \num{16384} moltiplicazioni e altrettante addizioni del prodotto denso: le operazioni scendono di circa quattro volte. I dati da leggere scendono invece di $5{,}16$ volte, \num{3176} coordinate invece di \num{16384} pesi, ed è questa la grandezza che conta nella generazione token per token (\autoref{sec:memory-bound}).
 
 Il conteggio delle operazioni non si traduce automaticamente in velocità. Il prodotto denso è l'operazione più ottimizzata di ogni libreria numerica, mentre le correzioni richiedono accessi indiretti all'ingresso, $x_{i\oplus\sigma(i,k)}$, meno regolari. Il \autoref{cap:capitoli/04d-motore} descrive come il motore di inferenza implementa questo prodotto e il \autoref{cap:capitoli/07-sistemi} misura quanto del vantaggio si ritrova in pratica.
 
@@ -131,7 +131,7 @@ I quattro passi calcolano esattamente $y=Wx$: sostituendo uno nell'altro si otti
 \subsection{La backpropagation in quattro passi}
 \label{sec:backward-passi}
 
-La backpropagation percorre la stessa strada al contrario. Dallo layer successivo arriva il gradiente della loss rispetto all'uscita, $\delta=\partial\mathcal L/\partial y\in\mathbb{R}^m$. A ogni passo si applica la regola della catena all'operazione corrispondente del forward: si ottiene il gradiente dei parametri di quel passo e il gradiente da passare al passo precedente. La \autoref{fig:backward-proiezione}, subito sotto, mostra il percorso; i passi sono numerati da B1 a B4 nell'ordine in cui vengono eseguiti.
+La backpropagation percorre la stessa strada al contrario. Dal layer successivo arriva il gradiente della loss rispetto all'uscita, $\delta=\partial\mathcal L/\partial y\in\mathbb{R}^m$. A ogni passo si applica la regola della catena all'operazione corrispondente del forward: si ottiene il gradiente dei parametri di quel passo e il gradiente da passare al passo precedente. La \autoref{fig:backward-proiezione}, subito sotto, mostra il percorso; i passi sono numerati da B1 a B4 nell'ordine in cui vengono eseguiti.
 
 \begin{figure}[H]
 \centering

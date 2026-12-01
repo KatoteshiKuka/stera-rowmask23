@@ -1,0 +1,16 @@
+{
+ "description": "First 512 DEV stories in index order, at most 512 target tokens each (val_nll of training/ts68_v3.py); counts per split TRAIN, DEV, TEST",
+ "index_sha256": "bbadffc0b26a2dcf13c396691880e9655a8646212356317c95a96e8d70c69774",
+ "dev_stories": 512,
+ "target_tokens": 102820,
+ "stories": [
+  2660865,
+  29279,
+  27351
+ ],
+ "target_tokens_per_split": [
+  530189191,
+  5838521,
+  5441693
+ ]
+}

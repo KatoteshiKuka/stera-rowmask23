@@ -1,0 +1,16 @@
+{
+ "description": "benchmark/prefill_study.py, part B: the 36 layer projections alone on 256 tokens (final weights, Mac M1); three runs, each the median of 7 warm repetitions; one-minute load average 1.62 shortly before the runs",
+ "date": "2026-12-01",
+ "compact_ms": [
+  54.49949999456294,
+  56.369084006291814,
+  57.05195800692309
+ ],
+ "dense_ms": [
+  18.276749993674457,
+  18.12258300196845,
+  18.30149999295827
+ ],
+ "median_compact_ms": 56.369084006291814,
+ "median_dense_ms": 18.276749993674457
+}

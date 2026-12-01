@@ -1,0 +1,98 @@
+{
+ "weights_sha256": "864d03dc63b5d5a8977eba0c7c8bec60530a33a1ef52762ab5b96aeb2201018c",
+ "parameters": {
+  "total": 30346182,
+  "bytes": 121384728,
+  "matrices": 37,
+  "coordinates": 15721200,
+  "scales": 4950,
+  "gout": 91776,
+  "gin": 42240,
+  "low_rank": 12865536,
+  "positions": 1572864,
+  "layernorm": 19968,
+  "biases": 27648
+ },
+ "blocks": {
+  "embedding": 2358,
+  "attention": 864,
+  "feed_forward": 1728
+ },
+ "scales": {
+  "n": 4950,
+  "mean": 1.1581257358913288,
+  "sd": 0.3483914609715703,
+  "min": -0.00034917666926048696,
+  "max": 3.498689889907837,
+  "above_3": 2,
+  "between_0.5_and_2": 0.9654545454545455
+ },
+ "gout": {
+  "n": 91776,
+  "mean": 0.7999990459303119,
+  "sd": 0.3469023199252679,
+  "min": -0.08507990837097168,
+  "max": 4.415503025054932,
+  "above_3": 56,
+  "between_0.5_and_2": 0.7530073221757322
+ },
+ "gin": {
+  "n": 42240,
+  "mean": 1.0696815412943457,
+  "sd": 0.18472089561994273,
+  "min": 0.00010082998051075265,
+  "max": 5.307294845581055,
+  "above_3": 9,
+  "between_0.5_and_2": 0.997064393939394
+ },
+ "sigma_initial": 0.018424896729067965,
+ "coordinate_sd_over_initial": {
+  "embedding": {
+   "diagonal": 16.042493528838246,
+   "xor_base": 4.864505593428925,
+   "corrections": 14.817391259027753
+  },
+  "attention": {
+   "diagonal": 2.398967025928314,
+   "xor_base": 1.1229971169926918,
+   "corrections": 2.388377059197269
+  },
+  "feed_forward": {
+   "diagonal": 2.3753909279113383,
+   "xor_base": 0.9433264664464769,
+   "corrections": 2.3653971639093583
+  }
+ },
+ "embedding_outside_0.6": {
+  "diagonal": 0.05458147794741306,
+  "corrections": 0.051882060212105084
+ },
+ "low_rank_norm_over_projection": {
+  "embedding": 0.4429686191378291,
+  "attention": 0.40738578523793223,
+  "feed_forward": 0.4669488896836295
+ },
+ "quantized_low_rank_relative_error_of_dense_matrix": {
+  "mlx_group32": 0.0032181630362626574,
+  "per_column": 0.006083346227883376
+ },
+ "spectrum_median": {
+  "embedding": {
+   "s2_over_s1": 0.39744768157991445,
+   "s96_over_s1": 0.10847130119654158
+  },
+  "feed_forward": {
+   "s2_over_s1": 0.932388524663686,
+   "s96_over_s1": 0.31919568884580984
+  },
+  "attention": {
+   "s2_over_s1": 0.9338877258186715,
+   "s96_over_s1": 0.12598321191678985
+  }
+ },
+ "embedding_spectrum": {
+  "at_10": 0.2584467440038974,
+  "at_30": 0.18038632938742202,
+  "at_90": 0.11672974848723473
+ }
+}

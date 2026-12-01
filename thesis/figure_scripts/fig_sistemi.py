@@ -63,8 +63,8 @@ for nome, d, k, col, ls in serie_a:
     a.plot(Ls, [1000 * d[f"{k}|{L}"]["ttft_s"] for L in Ls], color=col, ls=ls, marker="o", ms=3, lw=1.4, label=nome)
 a.set_xlabel("Token in ingresso"); a.set_ylabel("TTFT (ms)"); a.set_title("(a) Prefill", fontsize=9.5)
 a.set_xticks(Ls); a.yaxis.set_major_formatter(FuncFormatter(lambda v, _: it(v)))
-serie_b = [("STERA, low-rank a 8 bit", pre, "STERA-R8-ESP", C["chiaro"], "--"), ("STERA", pre, "STERA", C["stera"], "-"),
-           ("STERA denso", pre, "STERA-DENSO-MLX", C["neutro"], "-"), ("TinyStories-33M", ctx, "33M-MLX", C["ts33"], "-"),
+serie_b = [("STERA, low-rank a 8 bit", pre, "STERA-R8-ESP", C["chiaro"], "--"), ("STERA", ctx, "STERA", C["stera"], "-"),
+           ("STERA denso", ctx, "STERA-DENSO-MLX", C["neutro"], "-"), ("TinyStories-33M", ctx, "33M-MLX", C["ts33"], "-"),
            ("TinyStories-8M", ctx, "8M-MLX", C["ts8"], "-")]
 for nome, d, k, col, ls in serie_b:
     b.plot(Ls, [d[f"{k}|{L}"]["decode_tps"] for L in Ls], color=col, ls=ls, marker="o", ms=3, lw=1.4, label=nome)

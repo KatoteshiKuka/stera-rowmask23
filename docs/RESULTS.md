@@ -123,7 +123,7 @@ tokens identical to the reference implementation), 3 inputs × 5 campaigns
 | TinyStories-33M | 20.8 ms | 158.0 tokens/s | 0.654 s | 879 MiB |
 | STERA 30M dense | 29.5 ms | 130.1 tokens/s | 0.800 s | 569 MiB |
 
-Input length from 32 to 384 tokens (`contesto_mlx/`): compact STERA decode 191–198 tokens/s, reduction relative to
+Input length from 32 to 384 tokens (`contesto_mlx/`): compact STERA decode 198–200 tokens/s, reduction relative to
 the dense engine constant between −35.4% and −36.3%. Prefill (`prefill_mlx/`): with on-demand expansion layer by
 layer the TTFT on 256 tokens drops from 65.6 to 41.8 ms (dense 30.7). 8-bit low-rank term (`rango8_mlx/`): decode
 from 198.9 to 241.9 tokens/s (−17.8% time per token), TTFT unchanged; with expansion and the 8-bit low-rank term the

@@ -28,7 +28,7 @@ Un doppio buffer permette di leggere lo strato successivo mentre si calcola quel
 
 ## Evidenza di esecuzione disponibile
 
-- **F10, richiesta breve.** Due esecuzioni con prompt da 3 token generano circa 11,13–12,02 tok/s, capacità KV 128. [Tracce](evidenze_f10/inferenza_22nov/).
+- **F10, richiesta breve.** Due esecuzioni con prompt da 3 token generano circa 11,13–12,02 tok/s, capacità KV 128. Tracce.
 - **F10, cache sintetica piena.** A 8K è stato rilevato un decode di 9,09 tok/s (v30). A 32K, dopo il primo passo, 4,75 tok/s e picco di allocazione MLX di 9.787 MiB (v44, KV FP32). Le due misure usano versioni diverse del runtime. I test riempiono direttamente la cache e fissano l'indice posizionale oltre le 2.048 righe apprese. Il training è avvenuto a 512 token. Le tracce hanno zero token di prompt realmente processati. [Evidenze dei test meccanici](evidenze_contesto/).
 - **Qwen/SWLP.** La tabella resta una simulazione a strati con residenza parziale. La successiva campagna end-to-end usa una finestra di due strati e zero strati fissati in RAM. Ha elaborato realmente input da 256 e 4.096 token. [Campagna end-to-end](REPORT_QWEN_SWLP_REALE.md).
 

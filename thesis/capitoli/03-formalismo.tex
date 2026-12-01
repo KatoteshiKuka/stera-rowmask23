@@ -67,7 +67,7 @@ Componente & Effetto sull'elemento $(i,j)$ & Valori \\
 \label{tab:proiezione-128}
 \end{table}
 
-L'esempio mostra anche perché il low-rank va dimensionato rispetto alla matrice. In una proiezione $128\times128$ coordinate, scala e guadagni costano \num{3433} valori contro i \num{16384} della forma densa, mentre il low-rank ne aggiunge $256$ per ogni unità di rango: la proiezione resta più piccola della forma densa solo se $r<50$. Nelle proiezioni di STERA 30M, che hanno almeno 768 righe e colonne, il rango 96 costa invece una frazione molto minore, come mostra il bilancio della \autoref{sec:bilancio-parametri}.
+L'esempio mostra anche perché il low-rank va dimensionato rispetto alla matrice. In una proiezione $128\times128$ coordinate, scala e guadagni costano \num{3433} valori contro i \num{16384} della forma densa, mentre il low-rank ne aggiunge $256$ per ogni unità di rango: la proiezione resta più piccola della forma densa solo se $r\leq50$. Nelle proiezioni di STERA 30M, che hanno almeno 768 righe e colonne, il rango 96 costa invece una frazione molto minore, come mostra il bilancio della \autoref{sec:bilancio-parametri}.
 
 % ---------------------------------------------------------------- COORDINATE
 
