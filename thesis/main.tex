@@ -74,6 +74,8 @@
 \setrmarg{3.2em}
 
 \begin{document}
+% il font Latin Modern non ha il maiuscoletto grassetto: per il titolo del frontespizio (\textsc + \textbf del template) si usa quello di Computer Modern
+\DeclareFontShape{T1}{lmr}{bx}{sc}{<->ssub*cmr/bx/sc}{}
 % ----- Pagine di frontespizio, numerate in romano (i,ii,iii,iv...) (obbligatorio)
 \frontmatter
 \generaFrontespizio
