@@ -36,7 +36,7 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 
 \paragraph{Componenti piccole ma indispensabili.} Scale e guadagni valgono meno dello $0{,}5\%$ dei parametri, ma il modello addestrato non funziona senza di essi. Il termine low-rank è usato per intero: ridurne il rango a posteriori fa crollare la qualità già a rango 64.
 
-\paragraph{Struttura e quantizzazione si sommano.} Quantizzare a 8 bit il termine low-rank cambia la NLL dello $0{,}007\%$ senza ridurre in modo significativo la quota di racconti corretti, porta i pesi a 86,1~MB ($-74\%$ rispetto alla forma densa) e rende il decode più rapido del $17{,}8\%$. Scale, guadagni e low-rank insieme a 8 bit cambiano la NLL dello $0{,}2\%$.
+\paragraph{Struttura e quantizzazione si sommano.} Quantizzare a 8 bit il termine low-rank cambia la NLL dello $0{,}007\%$ senza ridurre in modo significativo la quota di racconti corretti (variante con una scala per colonna), porta i pesi a 86,1~MB ($-74\%$ rispetto alla forma densa) e rende il decode più rapido del $17{,}8\%$. Scale, guadagni e low-rank insieme a 8 bit cambiano la NLL dello $0{,}2\%$.
 
 \paragraph{Esecuzione.} Sullo stesso modello il motore compatto riduce il tempo per token in decode, e con lo stesso motore STERA 30M genera più rapidamente di TinyStories-33M. Il motore denso resta più rapido nell'elaborazione del prompt; l'espansione al bisogno delle matrici nel prefill riduce il divario di circa due terzi a 256 token. A scala maggiore, un modello fittizio delle dimensioni di Qwen3.5-9B costruito con STERA resta in memoria su un dispositivo da 16~GiB con contesti fino a \num{64000} token, mentre la sua forma densa e Qwen3.5-9B superano la memoria già con i soli pesi.
 
@@ -45,6 +45,8 @@ H4 & 44,0\% di racconti corretti contro 21,7\% e 48,3\% & Confermata rispetto a 
 \paragraph{Un solo training.} STERA 30M è stato addestrato una volta, con un unico seme. Gli intervalli di confidenza riportati misurano l'incertezza dovuta ai racconti di prova, non quella dovuta all'inizializzazione.
 
 \paragraph{Modelli di riferimento.} I checkpoint TinyStories sono modelli pubblici con architettura, budget di training e dati non identici a quelli di STERA 30M. Il confronto descrive le prestazioni dei modelli esistenti e non isola l'effetto della sola parametrizzazione.
+
+\paragraph{Insieme di prova.} Il TEST è ricavato dal file pubblico di training di TinyStories, quindi i checkpoint pubblici potrebbero aver visto alcuni di quei racconti durante il loro training; un'eventuale sovrapposizione favorirebbe i modelli di riferimento, non STERA 30M.
 
 \paragraph{Calcolo e memoria.} Il vantaggio di STERA riguarda soprattutto i byte da memorizzare e trasferire. La riduzione delle operazioni si ha solo con il prodotto diretto sulle coordinate: durante il training e nel motore denso, STERA 30M calcola come un modello con \num{82721280} valori.
 

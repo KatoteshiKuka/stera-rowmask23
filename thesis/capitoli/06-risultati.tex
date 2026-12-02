@@ -60,7 +60,7 @@ TinyStories-33M & 145/300 (48,3\%) & [42,7; 54,0] & 7,91 & 5,54 & 5,49 \\
 STERA 30M, low-rank 8 bit$^{*}$ & 124/300 (41,3\%) & [35,9; 47,0] & 7,88 & 5,41 & 5,42 \\
 \bottomrule
 \end{tabular}
-\caption{Racconti corretti con intervallo di Wilson e voti medi (scala 1--10) assegnati dal giudice per grammatica, coerenza e trama. $^{*}$Variante di STERA 30M con i soli fattori $U$ e $V$ quantizzati a 8 bit (\autoref{sec:studio-basso-rango}), valutata in una sessione separata con lo stesso giudice e la stessa rubrica.}
+\caption{Racconti corretti con intervallo di Wilson e voti medi (scala 1--10) assegnati dal giudice per grammatica, coerenza e trama. $^{*}$Variante di STERA 30M con i soli fattori $U$ e $V$ quantizzati a 8 bit, con una scala per colonna (\autoref{sec:studio-basso-rango}), valutata in una sessione separata con lo stesso giudice e la stessa rubrica.}
 \label{tab:narrativa-3modelli}
 \end{table}
 
@@ -94,7 +94,7 @@ TS-33M $-$ TS-8M & $+26{,}7$ & $[+19{,}7;\,+33{,}7]$ & 109 / 29 & $<10^{-10}$ \\
 \label{tab:appaiati-3modelli}
 \end{table}
 
-STERA 30M produce racconti corretti molto più spesso di TinyStories-8M: la differenza è di 22 punti percentuali e il test la rende inequivocabile. Rispetto a TinyStories-33M la differenza osservata è di $-4{,}3$ punti e non è statisticamente significativa: sui 145 prompt in cui i due modelli si comportano diversamente, 66 favoriscono STERA 30M e 79 il riferimento.
+STERA 30M produce racconti corretti molto più spesso di TinyStories-8M: la differenza è di 22 punti percentuali e il test la rende inequivocabile. Rispetto a TinyStories-33M la differenza osservata è di $-4{,}3$ punti e non è statisticamente significativa: sui 145 prompt in cui i due modelli si comportano diversamente, 66 favoriscono STERA 30M e 79 il riferimento. Una differenza non significativa non dimostra l'equivalenza: l'intervallo al 95\% non esclude uno svantaggio fino a 12 punti.
 
 Nella variante con il termine low-rank quantizzato a 8 bit i racconti corretti sono 124 contro 132; sugli stessi prompt la differenza appaiata è di $-2{,}7$ punti, con intervallo al 95\% $[-9{,}7;\,+4{,}7]$ e $p=0{,}52$ nel test di McNemar: la quantizzazione non produce una perdita significativa di qualità. La stessa procedura, applicata al modello con il low-rank ridotto a posteriori, mostra invece un crollo già a rango 64 (\autoref{sec:risultati-componenti}).
 
@@ -191,7 +191,7 @@ Rango usato & NLL TEST & Racconti corretti & Risparmio vs forma densa \\
 \label{fig:rango-ridotto}
 \end{figure}
 
-\paragraph{Low-rank a 8 bit.} Quantizzando a 8 bit i soli fattori $U$ e $V$, nel formato del motore la NLL varia del $+0{,}007\%$. Nel giudizio cieco la variante ottiene il $41{,}3\%$ di racconti corretti contro il $44{,}0\%$, una differenza non significativa ($p=0{,}52$, \autoref{sec:confronti-appaiati-rango8}). Ridurre il rango e ridurre i bit hanno quindi effetti opposti sul modello addestrato: il primo lo rompe già a rango 64, il secondo porta i pesi da $121{,}4$ a $86{,}1$~MB senza una perdita significativa.
+\paragraph{Low-rank a 8 bit.} Quantizzando a 8 bit i soli fattori $U$ e $V$, nel formato del motore la NLL varia del $+0{,}007\%$. Nel giudizio cieco la variante con una scala per colonna ottiene il $41{,}3\%$ di racconti corretti contro il $44{,}0\%$, una differenza non significativa ($p=0{,}52$, \autoref{sec:confronti-appaiati-rango8}). Ridurre il rango e ridurre i bit hanno quindi effetti opposti sul modello addestrato: il primo lo rompe già a rango 64, il secondo porta i pesi da $121{,}4$ a $86{,}1$~MB senza una perdita significativa.
 
 \section{Sintesi}
 
@@ -199,7 +199,7 @@ Rango usato & NLL TEST & Racconti corretti & Risparmio vs forma densa \\
 \item \textbf{H1 è confermata.} La NLL su DEV scende durante tutto il training e la NLL sui racconti TEST è la più bassa fra i tre modelli confrontati.
 \item \textbf{H4 è confermata rispetto a TinyStories-8M; rispetto a TinyStories-33M la differenza non è significativa.} STERA 30M scrive racconti corretti nel 44\% dei casi, il doppio di TinyStories-8M e 4 punti in meno di TinyStories-33M, che ha più del doppio dei parametri memorizzati.
 \item \textbf{I blocchi RowMask23 sono essenziali per il modello addestrato}: senza di essi la NLL passa da $1{,}174$ a $20{,}14$, e la loro migliore approssimazione low-rank, a parità di valori, non li sostituisce ($7{,}52$).
-\item \textbf{La quantizzazione del low-rank non riduce la qualità in modo significativo}: NLL $+0{,}007\%$ e racconti corretti $41{,}3\%$ contro $44{,}0\%$, differenza non significativa.
+\item \textbf{La quantizzazione del low-rank non riduce la qualità in modo significativo}: NLL $+0{,}007\%$ e racconti corretti $41{,}3\%$ (variante con una scala per colonna) contro $44{,}0\%$, differenza non significativa.
 \end{itemize}
 
 Il capitolo successivo verifica le ipotesi H2 e H3, relative al costo di rappresentazione ed esecuzione dei pesi.

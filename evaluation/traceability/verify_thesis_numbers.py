@@ -52,7 +52,7 @@ C("3", "solo se r≤{}", (16384 - NC - 257) // 256, src="floor((16384-3433)/256)
 C("3", "C = 128 + 127 + 127·23 = {}", it(NC), src="definition"); C("3", "Il rapporto è {}/{}≈ {}, cioè l'{}%", it(NC), it(16384), it(NC / 16384, 4), it(100 * (1 - NC / 16384), 1), src="3176/16384")
 C("3", "un fattore {}", it(16384 / NC, 2), src="16384/3176"); C("3", "il {}% delle coordinate", it(100 * 2921 / NC), src="2921/3176"); C("3", "occupa meno del {}% del blocco", 4, src="127/3176", cond=127 / NC < .04)
 C("3", "tutti i {} elementi fuori diagonale", it(128 * 127), src="128*127"); C("3", "128+127+{}={}", it(127 * 23), it(NC), src="definition")
-C("3", "2·128·16={}", it(2 * 128 * 16), src="arithmetic"); C("3", "ignora {} direzioni", 128 - 16, src="arithmetic"); C("3 7", "{} scale in STERA 30M" if False else "{}", it(nb) if False else it(P), src=F) if False else None
+C("3", "2·128·16={}", it(2 * 128 * 16), src="arithmetic"); C("3", "ignora {} direzioni", 128 - 16, src="arithmetic"); C("3", "mentre le matrici di rango al più {} non lo sono", 16, src="rank of the example factorization above (2·128·16)"); C("3 7", "{} scale in STERA 30M" if False else "{}", it(nb) if False else it(P), src=F) if False else None
 C("3", "per {} scale in STERA 30M", it(nb), src=F)
 C("3", "al più l'{}% per una matrice", it(200 / 128, 2), src="2/128"); C("3", "{}/16384={}%", NC + 1, it(100 * (NC + 1) / 16384, 2), src="3177/16384")
 C("3", "{}%-\\tfrac{{2}}{{128}}={}%", it(100 * (1 - (NC + 1) / 16384), 2), it(100 * (1 - (NC + 1) / 16384) - 200 / 128, 2), src="1-3177/16384-2/128")
@@ -157,7 +157,7 @@ for (a, b), x in res.items():
     C("6", "{} - {} & {} & [{}; {}] & {} / {} &", a.replace("TinyStories", "TS"), b.replace("TinyStories", "TS"), sg(x[0]), sg(x[1]), sg(x[2]), x[3], x[4], src=JS + " (bootstrap 25,000, seed 20261124; exact McNemar; Holm)")
 x = res["STERA 30M", "TinyStories-33M"]; C("6", "{} / {} & {} \\\\", x[3], x[4], it(x[6], 2), src=JS); C("6", "sui {} prompt in cui i due modelli si comportano diversamente, {} favoriscono STERA 30M e {} il riferimento", x[3] + x[4], x[3], x[4], src=JS)
 C("6", "{} / {} & <10^{{-8}}", *res["STERA 30M", "TinyStories-8M"][3:5], src=JS, cond=res["STERA 30M", "TinyStories-8M"][6] < 1e-8); C("6", "{} / {} & <10^{{-10}}", *res["TinyStories-33M", "TinyStories-8M"][3:5], src=JS, cond=res["TinyStories-33M", "TinyStories-8M"][6] < 1e-10)
-C("6", "la differenza è di {} punti percentuali", it(res["STERA 30M", "TinyStories-8M"][0]), src=JS); C("6", "è di {} punti e non è statisticamente significativa", sg(x[0]), src=JS)
+C("6", "la differenza è di {} punti percentuali", it(res["STERA 30M", "TinyStories-8M"][0]), src=JS); C("6", "non esclude uno svantaggio fino a {} punti", it(-x[1]), src=JS); C("6", "è di {} punti e non è statisticamente significativa", sg(x[0]), src=JS)
 GM = {m: {q["id"]: q for q in g} for m, g in G.items()}; gp = sorted(GM["STERA 30M"]); rng = random.Random(20261125); nb_ = {}
 for a, b in pairs:
     dif = lambda ix, m: sum(GM[m][q]["ref_nll_sum"] for q in ix) / sum(GM[m][q]["ref_target_tokens"] for q in ix)
@@ -174,7 +174,7 @@ mp8 = {x["id"]: x["prompt_id"] for x in J("evaluation/variants/abbinamento_rango
 V8 = "evaluation/variants/giudizio_rango8/giudizi_blocchi/*.json"; J8 = J("evaluation/variants/risultati_rango8.json")["appaiato"]
 C("6", "^{{*}} & {}/300 ({}%) & [{}; {}] & {} & {} & {}", k8, it(k8 / 3, 1), *[it(x, 1) for x in wilson(k8)], *[it(st.mean(x[q] for x in r8), 2) for q in ("grammar", "consistency", "plot")], src=V8)
 C("6", "sono {} contro {}; sugli stessi prompt la differenza appaiata è di {} punti, con intervallo al 95% [{}; {}] e p={}", k8, cor["STERA 30M"], sg((b - c) / 3), sg(J8["ci95_pp"][0]), sg(J8["ci95_pp"][1]), it(mcnemar(b, c), 2), src=V8)
-C("4", "({}% contro {}%, p={})", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), it(mcnemar(b, c), 2), src=V8); C("6", "ottiene il {}% di racconti corretti contro il {}%, una differenza non significativa (p={}", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), it(mcnemar(b, c), 2), src=V8); C("6", "{}% contro {}%, differenza non significativa", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), src=V8)
+C("4", "({}% contro {}%, p={})", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), it(mcnemar(b, c), 2), src=V8); C("6", "ottiene il {}% di racconti corretti contro il {}%, una differenza non significativa (p={}", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), it(mcnemar(b, c), 2), src=V8); C("6", "{}% (variante con una scala per colonna) contro {}%, differenza non significativa", it(k8 / 3, 1), it(cor["STERA 30M"] / 3, 1), src=V8)
 # reduced rank
 RR = {}; mpr = {x["id"]: x for x in J("evaluation/variants/reduced_rank/abbinamento.json")["map"]}; RS = "evaluation/variants/reduced_rank/giudizio/sessione*/giudizi_blocchi/*.json"
 for f_ in glob.glob(str(R / "evaluation/variants/reduced_rank/giudizio/sessione*/giudizi_blocchi/*.json")):

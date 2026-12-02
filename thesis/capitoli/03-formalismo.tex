@@ -250,6 +250,8 @@ Questa corrispondenza è ciò che serve al training. L'optimizer non modifica un
 \item non esistono coordinate ridondanti, cioè direzioni di aggiornamento che lascino invariata la matrice: ogni coordinata contribuisce al modello;
 \item il gradiente rispetto alle coordinate (\autoref{sec:gradiente-coordinate}) passa per la stessa $\Phi$ usata nel forward, quindi l'ottimizzazione migliora esattamente la matrice $\Phi(c)$ che il modello usa.
 \end{itemize}
+Queste proprietà riguardano il singolo blocco. Nella proiezione completa combinazioni diverse dei parametri possono dare la stessa matrice: moltiplicando per $\lambda\neq0$ le coordinate di un blocco e dividendo per $\lambda$ la sua scala i pesi non cambiano, e lo stesso vale sostituendo $U$ e $V$ con $UA$ e $VA^{-\top}$, con $A$ invertibile. Queste ridondanze non cambiano la funzione calcolata dal modello.
+
 La stessa esattezza vale fra training e inferenza: la ricostruzione eseguita dai kernel di inferenza coincide bit per bit con quella del training (\autoref{sec:kernel-rowmask}), e il modello che si esegue è lo stesso che si è addestrato.
 
 \subsubsection{Rango}
@@ -264,7 +266,7 @@ L'insieme dei vettori di coordinate $c$ per cui $\Phi(c)$ è singolare ha misura
 La funzione $p(c)=\det\Phi(c)$ è un polinomio nelle coordinate, perché il determinante è un polinomio negli elementi e questi sono lineari in $c$. Il polinomio non è identicamente nullo: con $d_i=1$ per ogni $i$ e tutte le altre coordinate nulle si ottiene l'identità. L'insieme degli zeri di un polinomio non nullo ha misura nulla.
 \end{proof}
 
-Numero di parametri e rango sono quindi cose distinte. Una fattorizzazione di rango 16 in dimensione 128 ha $2\cdot128\cdot16=\num{4096}$ parametri, più di RowMask23, ma ignora $112$ direzioni dell'ingresso; un blocco RowMask23 ne usa \num{3176} e in generale agisce su tutte le direzioni. Le due famiglie sono sottospazi diversi, con geometrie diverse: per questo nella proiezione STERA si possono combinare (\autoref{sec:basso-rango}). Allo stesso modo, rango pieno non significa coefficienti arbitrari: la famiglia RowMask23 può avere rango pieno e restare un sottoinsieme proprio delle matrici dense.
+Numero di parametri e rango sono quindi cose distinte. Una fattorizzazione di rango 16 in dimensione 128 ha $2\cdot128\cdot16=\num{4096}$ parametri, più di RowMask23, ma ignora $112$ direzioni dell'ingresso; un blocco RowMask23 ne usa \num{3176} e in generale agisce su tutte le direzioni. Le due famiglie hanno geometrie diverse: la famiglia RowMask23 è un sottospazio lineare, mentre le matrici di rango al più 16 non lo sono, perché la somma di due di esse può avere rango maggiore; per questo nella proiezione STERA si possono combinare (\autoref{sec:basso-rango}). Allo stesso modo, rango pieno non significa coefficienti arbitrari: la famiglia RowMask23 può avere rango pieno e restare un sottoinsieme proprio delle matrici dense.
 
 
 % ---------------------------------------------------------------- ALTRE COMPONENTI
