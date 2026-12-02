@@ -16,6 +16,7 @@ thesis/*.out
 thesis/*.bbl
 thesis/*.blg
 thesis/main.pdf
+thesis/main_senza_ringraziamenti.pdf
 __pycache__/
 *.pyc
 .DS_Store

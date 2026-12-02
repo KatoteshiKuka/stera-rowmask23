@@ -75,8 +75,7 @@
       \vspace{7mm}
       {\LARGE Tesi di Laurea Magistrale} \\
       \vspace{7mm}
-      % Titolo in maiuscole/minuscole come scritto in main.tex; rimosso solo il maiuscoletto automatico.
-      {\huge \@titolo} \\
+      {\textsc{\huge \@titolo}} \\
       \vspace{7mm}
       \vspace{10mm}
 \vspace{10mm}

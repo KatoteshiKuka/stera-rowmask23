@@ -11,7 +11,7 @@ import re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 THESIS = Path(__file__).resolve().parent
-EXCLUDED = {"preview", "figure_scripts", "figure_data", "main.pdf", "thesis_STERA_Nardoni.pdf", "export_overleaf.py"}
+EXCLUDED = {"preview", "figure_scripts", "figure_data", "main.pdf", "main_senza_ringraziamenti.pdf", "thesis_STERA_Nardoni.pdf", "thesis_STERA_Nardoni_no_acknowledgements.pdf", "export_overleaf.py"}
 WRAPPER = r"""\documentclass[11pt,border=0pt]{standalone}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}

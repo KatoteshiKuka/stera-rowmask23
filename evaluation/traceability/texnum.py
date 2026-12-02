@@ -2,7 +2,7 @@
 import pathlib, re
 
 R = pathlib.Path(__file__).resolve().parents[2]
-FILES = ["sommario", "capitoli/introduzione", "capitoli/00-contesto", "capitoli/01-elementi-teorici", "capitoli/02-revisione-della-letteratura",
+FILES = ["abstract", "capitoli/introduzione", "capitoli/00-contesto", "capitoli/01-elementi-teorici", "capitoli/02-revisione-della-letteratura",
          "capitoli/03-formalismo", "capitoli/04c-forward-backward", "capitoli/04d-motore", "capitoli/04-architettura", "capitoli/05-metodologia",
          "capitoli/06-risultati", "capitoli/06b-curva-pretraining", "capitoli/07-sistemi", "capitoli/08-conclusioni", "capitoli/appendice"]
 

@@ -6,7 +6,7 @@ Repository of the Master's thesis in Computer Engineering (Università degli Stu
 (*STERA: design and evaluation of a structured weight parametrization for Transformer language models*)
 Andrea Nardoni — advisor Prof. Fabio Gasparetti
 
-The thesis (in Italian) is in [`thesis/thesis_STERA_Nardoni.pdf`](thesis/thesis_STERA_Nardoni.pdf).
+The thesis (in Italian) is in [`thesis/thesis_STERA_Nardoni.pdf`](thesis/thesis_STERA_Nardoni.pdf); [`thesis/thesis_STERA_Nardoni_no_acknowledgements.pdf`](thesis/thesis_STERA_Nardoni_no_acknowledgements.pdf) is the same thesis without the acknowledgements.
 Code, folders and documentation are in English.
 
 ![A RowMask23 block and the weight size of STERA 30M](docs/assets/overview.png)
@@ -129,13 +129,13 @@ STERA-RowMask23/
 ├── code/                             STERA for source code (separate experiment, not part of the thesis)
 ├── presentation/                     slides of the thesis defense (in Italian) and the script that builds them
 ├── thesis/
-│   ├── main.tex, capitoli/, sommario.tex, bibliografia.bib, TesiDiaUniroma3.cls   (in Italian)
+│   ├── main.tex, capitoli/, abstract.tex, bibliografia.bib, TesiDiaUniroma3.cls   (in Italian)
 │   ├── figure/                       figures (PDF and TikZ sources)
 │   ├── figure_scripts/               scripts that draw the plots from the data
 │   ├── figure_data/                  data used by the plots
 │   ├── preview/                      local editor with live recompilation and click-to-source
 │   ├── export_overleaf.py            copy of the thesis for Overleaf with precompiled TikZ figures
-│   └── thesis_STERA_Nardoni.pdf      compiled PDF
+│   └── thesis_STERA_Nardoni.pdf      compiled PDF (thesis_STERA_Nardoni_no_acknowledgements.pdf: without acknowledgements)
 ├── weights/                          (not versioned) final STERA 30M checkpoint
 ├── requirements_training.txt
 └── requirements_systems.txt
@@ -184,7 +184,7 @@ python evaluation/protocol/evaluate_model.py hf --model external/TinyStories-33M
 python evaluation/blind_judgment/aggregate_and_decode.py
 
 # 5. thesis
-cd thesis && tectonic -X compile main.tex
+cd thesis && tectonic -X compile main.tex    # main_senza_ringraziamenti.tex: same thesis without acknowledgements
 ```
 
 The full procedure, with indicative times and intermediate checks, is in [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md).

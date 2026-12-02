@@ -3,7 +3,7 @@
 \usepackage{graphicx}
 \usepackage[bottom]{footmisc}
 
-\titolo{STERA: Progettazione e valutazione di una parametrizzazione strutturata dei pesi per modelli linguistici Transformer}
+\titolo{\textbf{STERA: Progettazione e valutazione di una parametrizzazione strutturata dei pesi per modelli linguistici Transformer}}
 
 
 
@@ -77,8 +77,9 @@
 % ----- Pagine di frontespizio, numerate in romano (i,ii,iii,iv...) (obbligatorio)
 \frontmatter
 \generaFrontespizio
-\ringraziamenti{ringraziamenti}	% inserisce i ringraziamenti e li prende in questo caso da ringraziamenti.tex
-\input{sommario}
+% i ringraziamenti si omettono compilando main_senza_ringraziamenti.tex
+\ifdefined\senzaRingraziamenti\else\ringraziamenti{ringraziamenti}\fi
+\input{abstract}
 \introduzione{capitoli/introduzione}		% inserisce l'introduzione e la prende in questo caso da introduzione.tex
 \generaIndice
 \generaIndiceFigure

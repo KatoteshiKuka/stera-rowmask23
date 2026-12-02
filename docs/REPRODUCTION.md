@@ -251,7 +251,7 @@ measurements not used in the thesis (model generated on the GPU; cache copied at
 ```bash
 cd thesis/figure_scripts
 python fig_pretraining.py && python fig_narrativa.py && python fig_sistemi.py && python fig_bilancio.py && python fig_componenti.py
-cd .. && tectonic -X compile main.tex
+cd .. && tectonic -X compile main.tex    # main_senza_ringraziamenti.tex: same thesis without acknowledgements
 ```
 
 With matplotlib 3.9.4 the figures are pixel-identical to the committed ones (only the creation date in the PDF

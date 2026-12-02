@@ -14,10 +14,10 @@ from structural import PATTERNS
 
 J = lambda p: json.loads((R / p).read_text())
 CHECKS, COVER = [], {f: [] for f in FILES}
-SHORT = {"S": "sommario", "I": "capitoli/introduzione", "0": "capitoli/00-contesto", "1": "capitoli/01-elementi-teorici", "2": "capitoli/02-revisione-della-letteratura",
+SHORT = {"S": "abstract", "I": "capitoli/introduzione", "0": "capitoli/00-contesto", "1": "capitoli/01-elementi-teorici", "2": "capitoli/02-revisione-della-letteratura",
          "3": "capitoli/03-formalismo", "4c": "capitoli/04c-forward-backward", "4d": "capitoli/04d-motore", "4": "capitoli/04-architettura", "5": "capitoli/05-metodologia",
          "6": "capitoli/06-risultati", "6b": "capitoli/06b-curva-pretraining", "7": "capitoli/07-sistemi", "8": "capitoli/08-conclusioni", "A": "capitoli/appendice"}
-CHAPTER = {"S": "Sommario", "I": "Introduzione", "0": "1", "1": "2", "2": "3", "3": "4", "4c": "5", "4d": "6", "4": "7", "5": "8", "6": "9", "6b": "9.1", "7": "10", "8": "11", "A": "Appendice"}
+CHAPTER = {"S": "Abstract", "I": "Introduzione", "0": "1", "1": "2", "2": "3", "3": "4", "4c": "5", "4d": "6", "4": "7", "5": "8", "6": "9", "6b": "9.1", "7": "10", "8": "11", "A": "Appendice"}
 
 
 def C(where, text, *values, src="", cond=True):
@@ -43,10 +43,10 @@ ts8, ts33 = J("evaluation/protocol/protocollo_test300.json")["modelli"]["TinySto
 m8, m33 = 4 * ts8 / 1e6, 4 * ts33 / 1e6
 F = "formula of Proposition 4.6 + count on the weights (evaluation/traceability/weight_statistics.json)"
 C("I 3 4 5 7 8", "{}", it(D), src=F); C("I 4 5 6 7", "{}", it(P), src=F)
-C("S", "da 3.176 coordinate anziché da {}", it(16384), src=F, cond=NC == 3176); C("S", "by 3,176 coordinates instead of 16,384", src=F, cond=NC == 3176)
-C("S", "con {} milioni di parametri allenabili", it(P / 1e6, 1), src=F); C("S", "with 30.3 million trainable parameters", src=F, cond=round(P / 1e6, 1) == 30.3)
-C("S", "garantiscono per costruzione l'{}% di valori in meno", it(100 * (1 - NC / 16384), 1), src=F); C("S", "guarantee by construction 80.6% fewer", src=F, cond=round(100 * (1 - NC / 16384), 1) == 80.6)
-C("S", "occupano {} MB in FP32, il {}% in meno", it(MB), it(100 * save), src=F); C("S", "take 121 MB in FP32, 63% less", src=F, cond=round(MB) == 121 and round(100 * save) == 63)
+C("S", "da 3.176 coordinate anziché da {}", it(16384), src=F, cond=NC == 3176)
+C("S", "con {} milioni di parametri allenabili", it(P / 1e6, 1), src=F)
+C("S", "garantiscono per costruzione l'{}% di valori in meno", it(100 * (1 - NC / 16384), 1), src=F)
+C("S", "occupano {} MB in FP32, il {}% in meno", it(MB), it(100 * save), src=F)
 C("3", "coordinate, scala e guadagni costano {} valori contro i {} della forma densa, mentre il low-rank ne aggiunge {}", it(NC + 1 + 256), it(16384), 256, src="NC+1+256")
 C("3", "solo se r≤{}", (16384 - NC - 257) // 256, src="floor((16384-3433)/256)")
 C("3", "C = 128 + 127 + 127·23 = {}", it(NC), src="definition"); C("3", "Il rapporto è {}/{}≈ {}, cioè l'{}%", it(NC), it(16384), it(NC / 16384, 4), it(100 * (1 - NC / 16384), 1), src="3176/16384")
@@ -103,7 +103,7 @@ DM = J("evaluation/protocol/protocollo_test300.json")["corpus"]; n, t = DM["spli
 for lab, i in (("TRAIN", 0), ("DEV", 1), ("TEST", 2)): C("4", "{} & {} & {} &", lab, it(n[i]), it(t[i]), src=DS)
 log = (R / "training/training_log_0_122k.txt").read_text(); LS = "training/training_log_0_122k.txt"
 val = {int(a): float(b) for a, b in re.findall(r"VAL step=(\d+) .*?nll=([\d.]+)", log)}; lab = {int(a): int(b) for a, b in re.findall(r"V2 step=(\d+) t=\d+ labels=(\d+)", log)}
-C("I 4 6b 7", "{}", it(lab[122000]), src=LS); C("S", "per {} miliardi di token", it(lab[122000] / 1e9, 2), src=LS); C("S", "for 1.53 billion tokens", src=LS, cond=round(lab[122000] / 1e9, 2) == 1.53)
+C("I 4 6b 7", "{}", it(lab[122000]), src=LS); C("S", "per {} miliardi di token", it(lab[122000] / 1e9, 2), src=LS)
 C("I", "{} aggiornamenti", it(max(val)), src=LS); C("4 6b", "{} aggiornamenti", it(max(val)), src=LS); C("4", "circa {} passaggi", it(lab[122000] / t[0], 1), src="targets / TRAIN targets")
 C("6b", "la NLL su DEV è {}", it(val[0], 3), src=LS); C("6b", "\\ln 50257≈{}", it(math.log(50257), 2), src="ln 50257"); C("6b", "circa {} al passo {}", it(val[64000], 2), it(64000), src=LS)
 C("6b", "fino a {} al passo {}", it(val[80000], 3), it(80000), src=LS); C("6b", "raggiunge {} (perplexity {}) al passo {}", it(val[122000], 3), it(math.exp(val[122000]), 2), it(122000), src=LS)
@@ -147,8 +147,6 @@ for m in cor: C("6", "{} & {}/300 ({}%) & [{}; {}] & {} & {} & {}", m, cor[m], i
 C("6", "{} contro {}, e meno della metà di quella di TinyStories-8M, {}", cat("STERA 30M", "N"), cat("TinyStories-33M", "N"), cat("TinyStories-8M", "N"), src=JS)
 C("S", "il {}% dei racconti di STERA 30M è giudicato corretto, contro il {}% di TinyStories-8M e il {}%", *[it(cor[m] / 3, 1) for m in ("STERA 30M", "TinyStories-8M", "TinyStories-33M")], src=JS)
 C("S", "una NLL di {} nat per token, inferiore a quella dei checkpoint pubblici TinyStories-8M ({}) e TinyStories-33M ({})", *[it(nll[m], 3) for m in ("STERA 30M", "TinyStories-8M", "TinyStories-33M")], src=GS)
-C("S", "44.0% of STERA 30M stories are judged correct, against 21.7% for TinyStories-8M and 48.3%", src=JS, cond=[round(cor[m] / 3, 1) for m in ("STERA 30M", "TinyStories-8M", "TinyStories-33M")] == [44.0, 21.7, 48.3])
-C("S", "of 1.174 nats per token, lower than the public TinyStories-8M (1.515) and TinyStories-33M (1.324)", src=GS, cond=[round(nll[m], 3) for m in ("STERA 30M", "TinyStories-8M", "TinyStories-33M")] == [1.174, 1.515, 1.324])
 pairs = [("STERA 30M", "TinyStories-33M"), ("STERA 30M", "TinyStories-8M"), ("TinyStories-33M", "TinyStories-8M")]; pids = sorted(okk["STERA 30M"]); rng = random.Random(20261124); res = {}
 for a, b in pairs:
     ds = [int(okk[a][q]) - int(okk[b][q]) for q in pids]; bo = ds.count(1); co = ds.count(-1); boot = sorted(sum(rng.choices(ds, k=300)) / 3 for _ in range(25000))
@@ -199,7 +197,7 @@ C("4", "la NLL passa da {} a {} e il modello", it(r0, 3), it(pv["scale1"], 2), s
 C("4", "la NLL sale a {}, oltre il valore di una distribuzione uniforme sul vocabolario ({})", it(pv["guadagni1"], 2), it(math.log(50257), 2), src=SS); C("4", "valgono lo {}% dei parametri", it(100 * Rsum / P, 1), src=F); C("4", "la NLL varia del {}%; la variazione", sg(100 * (pv["guadagni8"] / r0 - 1), 2), src=SS)
 C("8", "cambiano la NLL dello {}%", it(100 * (pv["piccole8"] / r0 - 1), 1), src=SS); C("3 6 8", "dello {}% dei", "0,5", src=F, cond=(nb + Rsum) / P < .005)
 d8 = 100 * (RM["low_rank_8bit_mlx_group32"] / RM["trained_model"] - 1); c8 = 100 * (RM["low_rank_8bit_per_column"] / RM["trained_model"] - 1); R8 = "evaluation/traceability/recheck_variants_mlx.json"
-C("4 6 7", "+{}%", it(d8, 3), src=R8); C("8", "cambia la NLL dello {}%", it(d8, 3), src=R8); C("S", "inferiore allo {}%", "0,03", src=R8, cond=max(d8, c8) < .03); C("S", "below 0.03%", src=R8, cond=max(d8, c8) < .03)
+C("4 6 7", "+{}%", it(d8, 3), src=R8); C("8", "cambia la NLL dello {}%", it(d8, 3), src=R8); C("S", "inferiore allo {}%", "0,03", src=R8, cond=max(d8, c8) < .03)
 Q = W["quantized_low_rank_relative_error_of_dense_matrix"]; WS = "evaluation/traceability/weight_statistics.json"
 C("4", "cambia in norma dello {}%", it(100 * Q["mlx_group32"], 2), src=WS); C("4", "meno preciso ({}%)", it(100 * Q["per_column"], 2), src=WS); C("7", "cambia dello {}% in norma", it(100 * Q["mlx_group32"], 2), src=WS)
 # RowMask study
@@ -238,7 +236,7 @@ C("7", "passa da {} a {} MB e il modello da {} a {} MB, il {}% in meno", it(4 * 
 C("7", "circa {} MB per STERA 30M", it(16 * P / 1e6), src="16 bytes x parameters"); C("7", "circa {} MB. Activation", it(16 * D / 1e6), src="16 bytes x dense values"); C("7", "vale {} contro {} MB", it(MB, 3), it(MBd, 3), src=F); C("7", "occupano circa {} MB e vengono rilasciate", it(12 * d * d * 4 / 1e6), src="12 d^2 x 4 bytes")
 C("7", "16384/3176≈{}", it(16384 / NC, 2), src="16384/3176"); C("7", "contiene {} miliardi", 6, src="12 GB / 2 bytes"); C("7", "occupano {} MB in FP32, il {}% in meno della propria espansione densa", it(MB, 3), it(100 * save, 2), src=F); C("7", "scendono a {} MB (-{}%)", it(MB8, 3), it(100 * (1 - MB8 / MBd), 2), src=F)
 C("8", "-{}% garantito dai blocchi RowMask23; {} MB in FP32 contro {} MB dell'espansione densa (-{}%) e {} MB di TinyStories-33M (-{}%); {} MB", it(100 * (1 - NC / 16384), 1), it(MB, 3), it(MBd, 3), it(100 * save, 1), it(m33, 3), it(100 * (1 - MB / m33), 1), it(MB8, 1), src=F)
-C("8", "garantiscono l'{}%", it(100 * (1 - (NC + 1) / 16384), 2), src=F); C("8", "Per STERA 30M vale il {}%", it(100 * save, 1), src=F); C("8", "porta i pesi a {} MB (-{}%", it(MB8, 1), it(100 * (1 - MB8 / MBd)), src=F); C("S", "portando i pesi a {} MB", it(MB8), src=F); C("S", "bringing the weights to 86 MB", src=F, cond=round(MB8) == 86)
+C("8", "garantiscono l'{}%", it(100 * (1 - (NC + 1) / 16384), 2), src=F); C("8", "Per STERA 30M vale il {}%", it(100 * save, 1), src=F); C("8", "porta i pesi a {} MB (-{}%", it(MB8, 1), it(100 * (1 - MB8 / MBd)), src=F); C("S", "portando i pesi a {} MB", it(MB8), src=F)
 # ------------------------------------------------------------------ timing, recomputed from the raw logs of the campaigns
 CP = R / "systems/results/campagne_20261124"; last = lambda q: json.loads([l for l in pathlib.Path(q).read_text().splitlines() if l.startswith("{")][-1]); med = st.median
 pair, percamp, perin = [], {}, {}
@@ -252,7 +250,7 @@ ch = [100 * (b["decode_s"] / a["decode_s"] - 1) for _, _, a, b in pair]; cc = [m
 for lab_, k in (("denso", 2), ("compatto", 3)): C("7", "STERA 30M {} & {} & {} & {}", lab_, it(1000 * med(q[k]["ttft_s"] for q in pair), 1), it(med(q[k]["decode_tps"] for q in pair), 2), it(med(q[k]["total_s"] for q in pair), 3), src=PS)
 C("7", "è del {}%, con riduzioni osservate da {}% a {}% sulle 30 coppie; le mediane delle singole campagne sono comprese fra {}% e {}%", it(-med(ch), 1), it(-max(ch), 1), it(-min(ch), 1), it(-max(cc), 1), it(-min(cc), 1), src=PS)
 C("7", "in tutte le 30 coppie, mentre il compatto impiega meno tempo totale in tutte le 30", src=PS, cond=all(a["ttft_s"] < b["ttft_s"] and a["total_s"] > b["total_s"] for _, _, a, b in pair))
-C("S", "si riduce del {}%", it(-med(ch), 1), src=PS); C("S", "by 34.8%", src=PS, cond=it(-med(ch), 1) == "34,8"); C("7", "riduce del {}% il tempo mediano", it(-med(ch), 1), src=PS); C("8", "Decode -{}%", it(-med(ch), 1), src=PS); C("8", "in tutte le 30 coppie", src=PS); C("7", "tutti i 101 ID greedy", src=PS); C("7", "per un totale di 30 coppie", src=PS)
+C("S", "si riduce del {}%", it(-med(ch), 1), src=PS); C("7", "riduce del {}% il tempo mediano", it(-med(ch), 1), src=PS); C("8", "Decode -{}%", it(-med(ch), 1), src=PS); C("8", "in tutte le 30 coppie", src=PS); C("7", "tutti i 101 ID greedy", src=PS); C("7", "per un totale di 30 coppie", src=PS)
 
 
 def warm(folder, name):
@@ -322,7 +320,7 @@ C("7", "(token/s) & {} (a 8.000) & {} (a 4.096)", it(med(y["decode_tok_s"] for y
 C("7", "a {} token/s con contesto breve e {} token/s a 64.000 token", it(f1, 1), it(med(y["decode_tok_s"] for y in F10[64000, "fp16"]), 1), src=FC)
 C("7", "scende a circa {} token/s e a 64.000 a circa {}", it(med(y["decode_tok_s"] for y in F10[32000, "fp32"])), it(med(y["decode_tok_s"] for y in F10[64000, "fp16"])), src=FC)
 C("7", "un token ogni {} ms", 80, src=FC, cond=abs(med(y["ms_mediana"] for y in F10[128, "fp32"]) - 80) < 2)
-C("S", "con contesti di {} token", it(64000), src=FC); C("S", "with 64,000-token contexts", src=FC)
+C("S", "con contesti di {} token", it(64000), src=FC)
 C("0", "da {} miliardi di parametri, una taglia oggi considerata ``piccola'' tra i modelli di uso generale. In mezza precisione (FP16, due byte per numero) i soli pesi occupano circa {} GB", 7, 7 * 2, src="7e9 x 2 bytes"); C("0", "almeno {} byte per parametro", 16, src="4 copies x 4 bytes")
 C("8 3", "{}%-1,5 \\kappa" if False else "80,61%", src="1-3177/16384", cond=it(100 * (1 - (NC + 1) / 16384), 2) == "80,61"); C("2", "ignora completamente {} direzioni", 512 - 16, src="512-16"); C("2", "({}% per blocco)", it(100 * NC / 16384, 1), src="3176/16384"); C("8", "verso l'{}%", it(100 * (1 - (NC + 1) / 16384), 1), src="1-3177/16384")
 # Table 4.3, cell by cell
