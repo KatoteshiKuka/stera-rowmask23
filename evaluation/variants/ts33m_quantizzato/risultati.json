@@ -1,0 +1,71 @@
+{
+ "modello": "TinyStories-33M",
+ "parametri": 68514048,
+ "parametri_quantizzati": 68481792,
+ "schema": "affine per gruppi, scala e offset FP16",
+ "risultati": [
+  {
+   "bit": 32,
+   "gruppo": null,
+   "memoria_pesi_MB": 274.056,
+   "nll_test": 1.324449,
+   "token": 57841
+  },
+  {
+   "bit": 8,
+   "gruppo": 64,
+   "memoria_pesi_MB": 72.891,
+   "nll_test": 1.32438,
+   "token": 57841
+  },
+  {
+   "bit": 6,
+   "gruppo": 64,
+   "memoria_pesi_MB": 55.77,
+   "nll_test": 1.327827,
+   "token": 57841
+  },
+  {
+   "bit": 5,
+   "gruppo": 64,
+   "memoria_pesi_MB": 47.21,
+   "nll_test": 1.333634,
+   "token": 57841
+  },
+  {
+   "bit": 4,
+   "gruppo": 64,
+   "memoria_pesi_MB": 38.65,
+   "nll_test": 1.43579,
+   "token": 57841
+  },
+  {
+   "bit": 4,
+   "gruppo": 32,
+   "memoria_pesi_MB": 42.93,
+   "nll_test": 1.390133,
+   "token": 57841
+  },
+  {
+   "bit": 3,
+   "gruppo": 64,
+   "memoria_pesi_MB": 30.09,
+   "nll_test": 1.832563,
+   "token": 57841
+  },
+  {
+   "bit": 3,
+   "gruppo": 32,
+   "memoria_pesi_MB": 34.37,
+   "nll_test": 1.665887,
+   "token": 57841
+  },
+  {
+   "bit": 2,
+   "gruppo": 32,
+   "memoria_pesi_MB": 25.81,
+   "nll_test": 4.973141,
+   "token": 57841
+  }
+ ]
+}
